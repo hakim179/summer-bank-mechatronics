@@ -1,0 +1,5468 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Electronic Engineering Summer Bank</title>
+<style>
+:root {
+  --bg: #0b1220;
+  --panel: #121a2b;
+  --panel-2: #172238;
+  --text: #eef4ff;
+  --muted: #aab8d4;
+  --line: rgba(255,255,255,.10);
+  --accent: #60a5fa;
+  --accent-2: #22c55e;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --card: rgba(255,255,255,.055);
+  --shadow: 0 20px 60px rgba(0,0,0,.28);
+  --radius: 20px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Tahoma, Arial, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top right, rgba(96,165,250,.22), transparent 36%), radial-gradient(circle at bottom left, rgba(34,197,94,.12), transparent 30%), var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+}
+.container { width: min(1180px, calc(100% - 28px)); margin: 0 auto; }
+.hero { padding: 34px 0 20px; }
+.hero-card {
+  background: linear-gradient(135deg, rgba(255,255,255,.11), rgba(255,255,255,.045));
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+h1 { margin: 0; font-size: clamp(26px, 4vw, 46px); letter-spacing: -.03em; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; margin-top: 22px; }
+.stat { background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; }
+.stat b { display: block; font-size: 24px; }
+.stat span { color: var(--muted); font-size: 13px; }
+.toolbar { position: sticky; top: 0; z-index: 20; padding: 10px 0; background: rgba(11,18,32,.78); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,.06); }
+.toolbar-inner { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.tab-btn, .small-btn {
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.07);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: .18s transform, .18s background, .18s border-color;
+}
+.tab-btn:hover, .small-btn:hover { transform: translateY(-1px); background: rgba(255,255,255,.11); }
+.tab-btn.active { background: linear-gradient(135deg, var(--accent), #818cf8); border-color: transparent; color: #07111f; }
+.small-btn.danger { background: rgba(239,68,68,.14); border-color: rgba(239,68,68,.35); }
+.small-btn.success { background: rgba(34,197,94,.14); border-color: rgba(34,197,94,.35); }
+.controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.search {
+  width: min(360px, 100%);
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.08);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 11px 15px;
+  outline: none;
+}
+.search::placeholder { color: #8ea0c3; }
+.progress-wrap { height: 10px; background: rgba(255,255,255,.08); border-radius: 999px; overflow: hidden; margin-top: 10px; }
+.progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .25s ease; }
+.section { display: none; padding: 24px 0 56px; }
+.section.active { display: block; }
+.section-title { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 8px 0 18px; }
+.section-title h2 { margin: 0; font-size: 28px; }
+.section-title p { margin: 0; color: var(--muted); }
+.questions { display: grid; gap: 16px; }
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.04));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 10px 32px rgba(0,0,0,.16);
+}
+.card-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 18px; background: rgba(255,255,255,.045); border-bottom: 1px solid var(--line); }
+.badge { display: inline-flex; gap: 6px; align-items: center; padding: 5px 10px; border-radius: 999px; background: rgba(96,165,250,.16); color: #bfdbfe; font-weight: 700; font-size: 13px; }
+.badge.wrong-badge { background: rgba(239,68,68,.16); color: #fecaca; }
+.status { font-weight: 800; font-size: 13px; color: var(--muted); }
+.status.correct { color: #86efac; }
+.status.wrong { color: #fca5a5; }
+.card-body { padding: 18px; }
+.q-block { display: grid; gap: 10px; margin-bottom: 14px; }
+.label { color: var(--muted); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+.en { direction: ltr; text-align: left; background: rgba(255,255,255,.055); border: 1px solid var(--line); border-radius: 16px; padding: 13px 14px; font-size: 16px; }
+.ar { direction: rtl; text-align: right; background: rgba(255,255,255,.035); border: 1px solid var(--line); border-radius: 16px; padding: 13px 14px; }
+.answer-box { border-radius: 16px; padding: 12px 14px; border: 1px solid var(--line); background: rgba(255,255,255,.055); }
+.answer-box.user-wrong { border-color: rgba(239,68,68,.45); background: rgba(239,68,68,.11); color: #fecaca; }
+.answer-box.correct-answer { border-color: rgba(34,197,94,.45); background: rgba(34,197,94,.11); color: #bbf7d0; }
+.options { display: grid; gap: 10px; margin: 16px 0; }
+.option {
+  width: 100%;
+  text-align: inherit;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+  border-radius: 16px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: .16s background, .16s transform, .16s border-color;
+  font: inherit;
+}
+.option:hover { transform: translateY(-1px); background: rgba(255,255,255,.10); }
+.option[disabled] { cursor: default; opacity: .92; transform: none; }
+.option.correct { border-color: rgba(34,197,94,.85); background: rgba(34,197,94,.18); }
+.option.wrong { border-color: rgba(239,68,68,.85); background: rgba(239,68,68,.16); }
+.option-letter { display: inline-flex; min-width: 34px; height: 34px; align-items: center; justify-content: center; border-radius: 999px; margin-left: 9px; background: rgba(255,255,255,.10); font-weight: 900; direction: ltr; }
+.option-main { display: inline; }
+.option-en { direction: ltr; unicode-bidi: isolate; }
+.meaning { display: block; margin-top: 5px; color: var(--muted); font-size: 14px; padding-inline-start: 45px; }
+.reveal { display: none; margin-top: 14px; border-radius: 18px; border: 1px solid rgba(96,165,250,.25); background: rgba(96,165,250,.08); padding: 14px; }
+.reveal.show { display: block; animation: fadeIn .22s ease; }
+.answer { font-weight: 900; color: #bfdbfe; margin-bottom: 8px; }
+.explanation { color: #dce8ff; }
+.card-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.translation-actions { margin-top: -4px; margin-bottom: 10px; }
+.hidden { display: none !important; }
+.empty { text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 18px; padding: 22px; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 760px) {
+  .hero-card { padding: 20px; }
+  .toolbar-inner { align-items: stretch; }
+  .controls, .tabs { width: 100%; }
+  .search { width: 100%; }
+  .tab-btn, .small-btn { flex: 1; }
+  .card-header { align-items: flex-start; flex-direction: column; }
+  .section-title { display: block; }
+}
+@media print {
+  body { background: white; color: #111; }
+  .toolbar, .controls, .card-actions { display: none !important; }
+  .section { display: block !important; padding: 0; }
+  .hero-card, .card, .en, .ar, .reveal, .answer-box { box-shadow: none; background: white; color: #111; border-color: #ccc; }
+  .reveal { display: block; }
+  .option { color: #111; background: white; }
+}
+
+/* UI/UX upgrade */
+:root {
+  --bg: #070d19;
+  --panel: #0f1726;
+  --panel-2: #121d30;
+  --text: #f3f7ff;
+  --muted: #9fb0cc;
+  --line: rgba(255,255,255,.12);
+  --accent: #3b82f6;
+  --accent-strong: #2563eb;
+  --accent-2: #22c55e;
+  --danger: #ef4444;
+  --warning: #facc15;
+  --card: rgba(255,255,255,.06);
+  --shadow: 0 18px 46px rgba(0,0,0,.34);
+}
+body {
+  background:
+    radial-gradient(circle at top right, rgba(59,130,246,.12), transparent 32%),
+    radial-gradient(circle at bottom left, rgba(250,204,21,.055), transparent 26%),
+    var(--bg);
+}
+.hero-card {
+  background: linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.035));
+}
+.tab-btn.active, .small-btn.primary {
+  background: linear-gradient(135deg, var(--accent), #60a5fa);
+  border-color: transparent;
+  color: #061225;
+}
+.small-btn.warning {
+  background: rgba(250,204,21,.12);
+  border-color: rgba(250,204,21,.36);
+  color: #fde68a;
+}
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.045));
+  border-color: rgba(255,255,255,.14);
+}
+.card-header {
+  background: rgba(255,255,255,.055);
+}
+.q-block {
+  position: relative;
+}
+.en {
+  background: rgba(59,130,246,.105);
+  border-color: rgba(96,165,250,.28);
+  color: #edf5ff;
+  font-size: 17px;
+  line-height: 1.75;
+}
+.ar {
+  background: rgba(250,204,21,.075);
+  border-color: rgba(250,204,21,.22);
+  color: #fff7df;
+  font-size: 17px;
+  line-height: 1.85;
+}
+.option {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 16px;
+  min-height: 58px;
+  border-color: rgba(255,255,255,.15);
+  background: rgba(255,255,255,.065);
+}
+.option .meaning {
+  grid-column: 2 / 4;
+  padding-inline-start: 0;
+}
+.option.selected {
+  outline: 2px solid rgba(59,130,246,.42);
+}
+.option.correct {
+  border-color: rgba(34,197,94,.95);
+  background: rgba(34,197,94,.19);
+}
+.option.wrong {
+  border-color: rgba(239,68,68,.95);
+  background: rgba(239,68,68,.18);
+}
+.choice-mark {
+  width: 26px;
+  text-align: center;
+  font-size: 18px;
+}
+.option.correct .choice-mark::before { content: "✅"; }
+.option.wrong .choice-mark::before { content: "❌"; }
+.reveal {
+  border-color: rgba(59,130,246,.34);
+  background: linear-gradient(180deg, rgba(59,130,246,.13), rgba(59,130,246,.07));
+}
+.reveal .answer {
+  color: #dbeafe;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.reveal .answer::before {
+  content: "💡";
+}
+.mistakes-dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.dash-card {
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.06);
+  border-radius: 18px;
+  padding: 14px 16px;
+}
+.dash-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+.dash-card b {
+  display: block;
+  font-size: 24px;
+}
+.dash-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.review-star {
+  border-color: rgba(250,204,21,.36);
+  background: rgba(250,204,21,.11);
+  color: #fde68a;
+}
+.review-star.active {
+  background: rgba(250,204,21,.22);
+  border-color: rgba(250,204,21,.65);
+}
+.map-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: none;
+  background: rgba(3,7,18,.62);
+  backdrop-filter: blur(8px);
+}
+.map-drawer.open {
+  display: block;
+}
+.map-panel {
+  width: min(440px, calc(100% - 24px));
+  height: calc(100vh - 24px);
+  margin: 12px;
+  margin-right: auto;
+  background: rgba(15,23,38,.98);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 16px;
+  overflow: auto;
+}
+.map-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.map-head h3 { margin: 0; font-size: 22px; }
+.map-head p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  margin-left: 5px;
+  vertical-align: middle;
+  background: rgba(255,255,255,.22);
+}
+.dot.correct { background: #22c55e; }
+.dot.wrong { background: #ef4444; }
+.dot.current { background: #3b82f6; }
+.dot.saved-dot { background: #facc15; }
+.map-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+  gap: 8px;
+}
+.map-q {
+  height: 38px;
+  border: 1px solid rgba(255,255,255,.16);
+  color: var(--text);
+  background: rgba(255,255,255,.08);
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 800;
+  transition: transform .16s ease, border-color .16s ease, background .16s ease;
+}
+.map-q:hover {
+  transform: translateY(-1px);
+}
+.map-q.correct { background: rgba(34,197,94,.24); border-color: rgba(34,197,94,.65); }
+.map-q.wrong { background: rgba(239,68,68,.24); border-color: rgba(239,68,68,.65); }
+.map-q.current { background: rgba(59,130,246,.42); border-color: rgba(96,165,250,.95); box-shadow: 0 0 0 2px rgba(59,130,246,.24); }
+.map-q.saved { box-shadow: inset 0 -4px 0 rgba(250,204,21,.88); }
+.toast-wrap {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 100;
+  display: grid;
+  gap: 10px;
+  width: min(360px, calc(100% - 36px));
+}
+.toast {
+  border: 1px solid var(--line);
+  background: rgba(15,23,38,.98);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  border-radius: 16px;
+  padding: 12px 14px;
+  animation: toastIn .2s ease;
+}
+.toast.success { border-color: rgba(34,197,94,.45); }
+.toast.error { border-color: rgba(239,68,68,.48); }
+.toast.info { border-color: rgba(59,130,246,.48); }
+.toast.warning { border-color: rgba(250,204,21,.48); }
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 760px) {
+  .map-panel {
+    width: calc(100% - 18px);
+    margin: 9px;
+    height: calc(100vh - 18px);
+  }
+  .dash-actions .small-btn { flex: 1 1 100%; }
+  .option {
+    grid-template-columns: auto 1fr;
+  }
+  .choice-mark {
+    grid-column: 2;
+    justify-self: end;
+  }
+}
+
+
+.card.pulse { animation: pulseCard .9s ease; }
+@keyframes pulseCard {
+  0%, 100% { box-shadow: 0 10px 32px rgba(0,0,0,.16); }
+  50% { box-shadow: 0 0 0 3px rgba(59,130,246,.45), 0 18px 46px rgba(0,0,0,.34); }
+}
+
+
+/* Mobile-first polish requested: compact cards, smart toolbar, back-to-top */
+.toolbar {
+  transition: transform .24s ease, opacity .24s ease, box-shadow .24s ease;
+  will-change: transform;
+}
+.toolbar.toolbar-hidden {
+  transform: translateY(-112%);
+  opacity: .06;
+  pointer-events: none;
+}
+.back-top {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 75;
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  border: 1px solid rgba(96,165,250,.34);
+  background: rgba(15,23,38,.86);
+  color: #dbeafe;
+  box-shadow: 0 10px 28px rgba(0,0,0,.28);
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease, background .18s ease;
+}
+.back-top.show {
+  opacity: .92;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.back-top:hover { background: rgba(59,130,246,.24); }
+
+@media (max-width: 760px) {
+  body { line-height: 1.55; background: var(--bg); }
+  .container { width: min(100% - 14px, 1180px); }
+  .hero { padding: 12px 0 8px; }
+  .hero-card { padding: 12px; border-radius: 18px; box-shadow: 0 10px 28px rgba(0,0,0,.22); }
+  h1 { font-size: 20px; line-height: 1.35; }
+  .stats { grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+  .stat { border-radius: 12px; padding: 8px 7px; min-height: 54px; }
+  .stat b { font-size: 17px; line-height: 1.1; }
+  .stat span { font-size: 10.5px; line-height: 1.25; }
+  .progress-wrap { height: 6px; margin-top: 8px; }
+
+  .toolbar { padding: 6px 0; background: rgba(7,13,25,.94); backdrop-filter: blur(12px); }
+  .toolbar-inner { display: grid; grid-template-columns: 1fr; gap: 6px; align-items: stretch; }
+  .tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    flex-wrap: nowrap;
+  }
+  .tab-btn {
+    flex: initial !important;
+    border-radius: 12px !important;
+    padding: 7px 5px !important;
+    min-height: 38px;
+    font-size: 11.5px;
+    line-height: 1.25;
+    white-space: normal;
+    text-align: center;
+  }
+  .controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    align-items: stretch;
+  }
+  .search {
+    grid-column: 1 / -1;
+    width: 100% !important;
+    border-radius: 12px;
+    padding: 8px 10px;
+    min-height: 38px;
+    font-size: 13px;
+  }
+  .small-btn {
+    flex: initial !important;
+    border-radius: 12px !important;
+    padding: 7px 5px !important;
+    min-height: 36px;
+    font-size: 11.5px;
+    line-height: 1.25;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .section { padding: 12px 0 42px; }
+  .section-title { margin: 2px 0 10px; }
+  .section-title h2 { font-size: 20px; line-height: 1.35; }
+  .section-title p { font-size: 12px; line-height: 1.5; }
+  .questions { gap: 10px; }
+  .card { border-radius: 15px; box-shadow: 0 8px 22px rgba(0,0,0,.16); }
+  .card-header {
+    padding: 8px 10px;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge { font-size: 11px; padding: 4px 8px; }
+  .status { font-size: 11px; }
+  .card-body { padding: 10px; }
+  .q-block { gap: 5px; margin-bottom: 8px; }
+  .label { font-size: 10.5px; letter-spacing: .02em; }
+  .en, .ar {
+    border-radius: 12px;
+    padding: 9px 10px;
+    font-size: 14.2px;
+    line-height: 1.55;
+  }
+  .ar { line-height: 1.7; }
+  .options { gap: 7px; margin: 9px 0; }
+  .option {
+    min-height: 48px;
+    border-radius: 13px;
+    padding: 9px 10px;
+    gap: 7px;
+    grid-template-columns: auto 1fr auto;
+  }
+  .option-letter {
+    min-width: 28px;
+    height: 28px;
+    margin-left: 5px;
+    font-size: 14px;
+  }
+  .option-en { font-size: 15px; line-height: 1.35; }
+  .meaning {
+    grid-column: 2 / 4;
+    font-size: 12.3px;
+    margin-top: 2px;
+    line-height: 1.45;
+    padding-inline-start: 0;
+  }
+  .choice-mark { width: 20px; font-size: 15px; }
+  .reveal { margin-top: 8px; border-radius: 13px; padding: 10px; font-size: 13.3px; line-height: 1.65; }
+  .answer { margin-bottom: 5px; }
+  .card-actions { gap: 5px; margin-top: 8px; }
+  .card-actions .small-btn { min-height: 34px; flex: 1 1 auto !important; }
+  .answer-box { border-radius: 12px; padding: 8px 9px; font-size: 13px; }
+  .mistakes-dashboard { grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 10px; }
+  .dash-card { padding: 9px; border-radius: 13px; }
+  .dash-card span { font-size: 10.5px; }
+  .dash-card b { font-size: 17px; }
+  .dash-actions { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .dash-actions .small-btn { flex: initial !important; min-height: 36px; font-size: 10.8px; }
+  .toast-wrap { right: 8px; left: 8px; bottom: 54px; width: auto; }
+  .toast { border-radius: 12px; padding: 9px 10px; font-size: 13px; }
+}
+
+@media (max-width: 390px) {
+  .tab-btn, .small-btn { font-size: 10.8px; padding-inline: 4px !important; }
+  .en, .ar { font-size: 13.7px; }
+  .option-en { font-size: 14.3px; }
+  .meaning { font-size: 11.8px; }
+}
+
+
+/* Flexible reset dialog */
+.reset-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(3, 7, 18, .72);
+  backdrop-filter: blur(8px);
+}
+.reset-overlay.show { display: flex; }
+.reset-dialog {
+  width: min(560px, 100%);
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(15,23,38,.98), rgba(17,24,39,.98));
+  color: var(--text);
+  box-shadow: 0 24px 70px rgba(0,0,0,.42);
+  padding: 18px;
+}
+.reset-dialog h3 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+.reset-dialog p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.reset-options {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 12px;
+}
+.reset-choice {
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 16px;
+  background: rgba(255,255,255,.055);
+  color: var(--text);
+  padding: 12px 13px;
+  text-align: right;
+  cursor: pointer;
+  font: inherit;
+  transition: background .16s ease, border-color .16s ease, transform .16s ease;
+}
+.reset-choice:hover {
+  background: rgba(255,255,255,.085);
+  transform: translateY(-1px);
+}
+.reset-choice strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 3px;
+}
+.reset-choice span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.reset-choice.reset-all { border-color: rgba(239,68,68,.34); background: rgba(239,68,68,.10); }
+.reset-choice.reset-exam { border-color: rgba(59,130,246,.36); background: rgba(59,130,246,.10); }
+.reset-choice.reset-mistakes { border-color: rgba(250,204,21,.36); background: rgba(250,204,21,.09); }
+.reset-dialog-footer {
+  display: flex;
+  justify-content: flex-start;
+  gap: 8px;
+}
+body.dialog-open { overflow: hidden; }
+@media (max-width: 760px) {
+  .reset-overlay { align-items: flex-end; padding: 10px; }
+  .reset-dialog { border-radius: 18px; padding: 14px; }
+  .reset-dialog h3 { font-size: 18px; }
+  .reset-dialog p { font-size: 12.5px; }
+  .reset-options { gap: 8px; margin: 12px 0 10px; }
+  .reset-choice { border-radius: 13px; padding: 10px 11px; }
+  .reset-choice strong { font-size: 13.5px; }
+  .reset-choice span { font-size: 11.5px; }
+}
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="container">
+    <div class="hero-card">
+      <h1>Electronic Engineering Summer Bank</h1>
+      <div class="stats" aria-label="Exam statistics">
+        <div class="stat"><b id="totalCount">0</b><span>إجمالي الأسئلة</span></div>
+        <div class="stat"><b id="tfTotal">0</b><span>صح / خطأ</span></div>
+        <div class="stat"><b id="mcqTotal">0</b><span>اختيار من متعدد</span></div>
+        <div class="stat"><b id="wrongBox">0</b><span>أسئلة أخطأت فيها</span></div>
+        <div class="stat"><b id="savedBox">0</b><span>محفوظة للمراجعة</span></div>
+        <div class="stat"><b id="scoreBox">0 / 0</b><span>درجتك الحالية</span></div>
+      </div>
+      <div class="progress-wrap" title="نسبة الإجابات"><div class="progress-bar" id="progressBar"></div></div>
+    </div>
+  </div>
+</header>
+<nav class="toolbar">
+  <div class="container toolbar-inner">
+    <div class="tabs" role="tablist" aria-label="Question type tabs">
+      <button class="tab-btn active" data-tab="mcq" role="tab">اختيار من متعدد</button>
+      <button class="tab-btn" data-tab="tf" role="tab">صح / خطأ</button>
+      <button class="tab-btn" data-tab="mistakes" role="tab">أسئلة أخطأت فيها</button>
+      <button class="tab-btn" data-tab="saved" role="tab">أسئلة محفوظة للمراجعة</button>
+    </div>
+    <div class="controls">
+      <input class="search" id="searchBox" type="search" placeholder="ابحث برقم السؤال أو كلمة من السؤال..." />
+      <button class="small-btn primary" id="mapBtn">خريطة الأسئلة</button>
+      <button class="small-btn" id="shuffleBtn">لخبط ترتيب الأسئلة</button>
+      <button class="small-btn" id="showAllBtn">إظهار كل الشروح</button>
+      <button class="small-btn danger" id="resetBtn">إعادة المحاولة</button>
+    </div>
+  </div>
+</nav>
+<main class="container">
+  <section id="mcq" class="section active" aria-labelledby="mcqTitle">
+    <div class="section-title"><div><h2 id="mcqTitle">أسئلة الاختيار من متعدد</h2></div><p id="mcqCount"></p></div>
+    <div class="questions" id="mcqList"></div>
+  </section>
+  <section id="tf" class="section" aria-labelledby="tfTitle">
+    <div class="section-title"><div><h2 id="tfTitle">أسئلة الصح والخطأ</h2></div><p id="tfCount"></p></div>
+    <div class="questions" id="tfList"></div>
+  </section>
+  <section id="mistakes" class="section" aria-labelledby="mistakesTitle">
+    <div class="section-title"><div><h2 id="mistakesTitle">أسئلة أخطأت فيها</h2><p>أي سؤال تخطئ فيه يُحفظ هنا لتعيد حله كسؤال جديد، من غير إظهار إجابتك القديمة أو الإجابة الصحيحة قبل المحاولة.</p></div><p id="mistakesCount"></p></div>
+    <div class="mistakes-dashboard" id="mistakesDashboard">
+      <div class="dash-card"><span>عدد الأسئلة الغلط</span><b id="dashWrongCount">0</b></div>
+      <div class="dash-card"><span>آخر سؤال غلط</span><b id="dashLastWrong">لا يوجد</b></div>
+      <div class="dash-actions">
+        <button class="small-btn primary" id="reviewMistakesBtn">إعادة اختبار الأخطاء من البداية</button>
+        <button class="small-btn warning" id="testMistakesBtn">ابدأ اختبار الأخطاء فقط</button>
+        <button class="small-btn danger" id="clearMasteredBtn">مسح قائمة الأخطاء</button>
+      </div>
+    </div>
+    <div class="questions" id="mistakesList"></div>
+  </section>
+  <section id="saved" class="section" aria-labelledby="savedTitle">
+    <div class="section-title"><div><h2 id="savedTitle">أسئلة محفوظة للمراجعة</h2><p>أي سؤال تضغط عليه “أضف إلى المراجعة” سيظهر هنا للرجوع إليه لاحقًا.</p></div><p id="savedCount"></p></div>
+    <div class="questions" id="savedList"></div>
+  </section>
+</main>
+<aside class="map-drawer" id="mapDrawer" aria-hidden="true">
+  <div class="map-panel">
+    <div class="map-head">
+      <div>
+        <h3>خريطة الأسئلة</h3>
+        <p>اضغط على رقم السؤال للانتقال إليه مباشرة.</p>
+      </div>
+      <button class="small-btn" id="closeMapBtn">إغلاق</button>
+    </div>
+    <div class="map-legend">
+      <span><i class="dot correct"></i> صح</span>
+      <span><i class="dot wrong"></i> غلط</span>
+      <span><i class="dot empty-dot"></i> لم يُجب</span>
+      <span><i class="dot current"></i> السؤال الحالي</span>
+      <span><i class="dot saved-dot"></i> محفوظ</span>
+    </div>
+    <div class="map-grid" id="mapGrid"></div>
+  </div>
+</aside>
+<button class="back-top" id="backTopBtn" type="button" aria-label="الرجوع إلى أعلى الصفحة" title="أعلى">↑</button>
+
+<div class="reset-overlay" id="resetOverlay" aria-hidden="true">
+  <div class="reset-dialog" role="dialog" aria-modal="true" aria-labelledby="resetDialogTitle">
+    <h3 id="resetDialogTitle">إعادة المحاولة</h3>
+    <p>اختار اللي عايز تعمله بالضبط عشان الأسئلة المحفوظة أو أسئلة الأخطاء ما تروحش منك بالغلط.</p>
+    <div class="reset-options">
+      <button class="reset-choice reset-exam" type="button" data-reset-action="exam-only">
+        <strong>إعادة الاختبار فقط</strong>
+        <span>يمسح إجابات الـ200 سؤال والدرجة والتقدم ويبدأ الاختبار من جديد، مع الحفاظ على قائمة الأخطاء والأسئلة المحفوظة للمراجعة كما هي.</span>
+      </button>
+      <button class="reset-choice reset-mistakes" type="button" data-reset-action="mistakes-only">
+        <strong>مسح أسئلة أخطأت فيها فقط</strong>
+        <span>يزيل الأسئلة من تبويب الأخطاء، مع بقاء أسئلة المراجعة المحفوظة كما هي.</span>
+      </button>
+      <button class="reset-choice reset-all" type="button" data-reset-action="all">
+        <strong>مسح كل شيء والبدء من جديد</strong>
+        <span>يمسح الإجابات، الأخطاء، والأسئلة المحفوظة للمراجعة.</span>
+      </button>
+    </div>
+    <div class="reset-dialog-footer">
+      <button class="small-btn" id="closeResetDialog" type="button">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+<script>
+const BANK_ID = 'electronicEngineeringSummerBank2026V1';
+const QUESTIONS = [
+  {
+    "id": 1,
+    "number": 1,
+    "type": "tf",
+    "english": "In healthcare mechatronics, sensors can be combined with controllers to support automated decision-making.",
+    "arabic": "في ميكاترونكس الرعاية الصحية، يمكن دمج المستشعرات مع وحدات التحكم لدعم اتخاذ قرارات آلية.",
+    "explanation": "المستشعر يقيس متغيرًا فيزيائيًا أو فسيولوجيًا ويرسل البيانات إلى المتحكم، والمتحكم يعالجها وفق خوارزمية ليحدد الإجراء المناسب. هذا هو أساس كثير من الأنظمة الآلية.",
+    "correct": "True"
+  },
+  {
+    "id": 2,
+    "number": 2,
+    "type": "tf",
+    "english": "A robotic exoskeleton is primarily designed to replace medical imaging equipment.",
+    "arabic": "الهيكل الخارجي الروبوتي مصمم أساسًا ليحل محل معدات التصوير الطبي.",
+    "explanation": "الهيكل الخارجي الروبوتي يُستخدم أساسًا لمساعدة الحركة وإعادة التأهيل، مثل دعم الوقوف والمشي وتدريب الأطراف. أجهزة التصوير مثل MRI لها وظيفة تشخيصية مختلفة ولا يستبدلها الـRobotic Exoskeleton.",
+    "correct": "False"
+  },
+  {
+    "id": 3,
+    "number": 3,
+    "type": "tf",
+    "english": "Medical mechatronic systems may combine mechanical, electrical, and software components.",
+    "arabic": "قد تجمع أنظمة الميكاترونكس الطبية بين المكونات الميكانيكية والكهربائية والبرمجية.",
+    "explanation": "الميكاترونكس مجال تكاملي يجمع الميكانيكا والإلكترونيات والتحكم والبرمجيات في نظام واحد، مثل روبوت طبي يحتوي آلية حركة وحساسات ودائرة قيادة وبرنامج تحكم.",
+    "correct": "True"
+  },
+  {
+    "id": 4,
+    "number": 4,
+    "type": "tf",
+    "english": "Real-time monitoring is one reason mechatronic technology is useful in modern healthcare.",
+    "arabic": "المراقبة في الوقت الحقيقي أحد أسباب فائدة تكنولوجيا الميكاترونكس في الرعاية الصحية الحديثة.",
+    "explanation": "المراقبة في الزمن الحقيقي تسمح برصد تغير حالة المريض أو الجهاز فور حدوثها تقريبًا، ما يساعد على اكتشاف المشكلات والاستجابة بسرعة.",
+    "correct": "True"
+  },
+  {
+    "id": 5,
+    "number": 5,
+    "type": "tf",
+    "english": "Biocompatibility concerns whether a device can safely interact with living tissue.",
+    "arabic": "التوافق الحيوي يتعلق بمدى قدرة الجهاز على التفاعل بأمان مع الأنسجة الحية.",
+    "explanation": "التوافق الحيوي يقيّم ما إذا كانت مواد الجهاز التي تلامس الجسم قد تسبب استجابة بيولوجية غير مقبولة، مع مراعاة نوع ومدة التلامس.",
+    "correct": "True"
+  },
+  {
+    "id": 6,
+    "number": 6,
+    "type": "tf",
+    "english": "A fail-safe system is designed to ignore faults and continue normal operation.",
+    "arabic": "نظام الأمان عند الفشل مصمم لتجاهل الأعطال والاستمرار في التشغيل الطبيعي.",
+    "explanation": "Fail-safe يعني أن النظام عند اكتشاف عطل ينتقل إلى حالة أكثر أمانًا، مثل إيقاف حركة خطرة أو غلق تدفق أو إطلاق إنذار. تجاهل العطل والاستمرار طبيعيًا قد يزيد الخطر.",
+    "correct": "False"
+  },
+  {
+    "id": 7,
+    "number": 7,
+    "type": "tf",
+    "english": "Backup components can improve the reliability of a critical medical system.",
+    "arabic": "يمكن للمكونات الاحتياطية أن تحسن موثوقية النظام الطبي الحرج.",
+    "explanation": "وجود مكوّن أو مسار احتياطي يقلل أثر فشل عنصر واحد، ولذلك ترفع Redundancy موثوقية الأنظمة الحرجة وتساعدها على الاستمرار أو الانتقال الآمن.",
+    "correct": "True"
+  },
+  {
+    "id": 8,
+    "number": 8,
+    "type": "tf",
+    "english": "An open-loop controller normally compares measured output with a reference for correction.",
+    "arabic": "عادةً ما يقارن المتحكم ذو الحلقة المفتوحة الخرج المقاس بقيمة مرجعية لإجراء التصحيح.",
+    "explanation": "الـOpen-loop لا يستخدم قياس الخرج لإجراء تصحيح تلقائي. مقارنة الخرج المقاس بالقيمة المرجعية وحساب الخطأ هي سمة الـClosed-loop الذي يعتمد على Feedback.",
+    "correct": "False"
+  },
+  {
+    "id": 9,
+    "number": 9,
+    "type": "tf",
+    "english": "Closed-loop control can compensate for disturbances by using feedback.",
+    "arabic": "يمكن للتحكم ذو الحلقة المغلقة تعويض الاضطرابات باستخدام التغذية الراجعة.",
+    "explanation": "في الحلقة المغلقة يُقاس الخرج ويعاد للمتحكم، فيحسب الفرق عن القيمة المطلوبة ويعدل أمره. لذلك يمكن للـFeedback تحسين الدقة وتعويض الاضطرابات.",
+    "correct": "True"
+  },
+  {
+    "id": 10,
+    "number": 10,
+    "type": "tf",
+    "english": "A software error can be a source of failure in a medical mechatronic device.",
+    "arabic": "يمكن أن يكون خطأ برمجي مصدرًا للفشل في جهاز ميكاترونكس طبي.",
+    "explanation": "البرمجيات تتحكم في تفسير بيانات الحساسات وإصدار أوامر للمشغلات؛ خطأ برمجي قد ينتج قرارًا أو حركة غير آمنة، ولهذا يلزم الاختبار والتحقق.",
+    "correct": "True"
+  },
+  {
+    "id": 11,
+    "number": 11,
+    "type": "tf",
+    "english": "Hydraulic actuators use pressurized fluid to generate mechanical force.",
+    "arabic": "تستخدم المشغلات الهيدروليكية سائلًا مضغوطًا لتوليد قوة ميكانيكية.",
+    "explanation": "الهيدروليك يستخدم سائلًا مضغوطًا لنقل القدرة وتوليد قوة أو عزم ميكانيكي، وهو مناسب خصوصًا للتطبيقات التي تحتاج قوة كبيرة.",
+    "correct": "True"
+  },
+  {
+    "id": 12,
+    "number": 12,
+    "type": "tf",
+    "english": "Pneumatic actuators are generally associated with fast operation and relatively low weight.",
+    "arabic": "ترتبط المشغلات الهوائية عمومًا بسرعة التشغيل والوزن المنخفض نسبيًا.",
+    "explanation": "النيوماتيك يستخدم هواءً مضغوطًا، ويتميز عادةً بسرعة الحركة وبنية خفيفة وبسيطة نسبيًا مقارنة بالهيدروليك.",
+    "correct": "True"
+  },
+  {
+    "id": 13,
+    "number": 13,
+    "type": "tf",
+    "english": "A DC motor is an example of an electrical actuator.",
+    "arabic": "محرك التيار المستمر مثال على مشغل كهربائي.",
+    "explanation": "المحرك الكهربائي يحول الطاقة الكهربائية إلى حركة ميكانيكية، لذلك الـDC Motor مثال واضح على Electrical Actuator.",
+    "correct": "True"
+  },
+  {
+    "id": 14,
+    "number": 14,
+    "type": "tf",
+    "english": "A controller's main role is to convert electrical energy directly into mechanical motion.",
+    "arabic": "الدور الرئيسي لوحدة التحكم هو تحويل الطاقة الكهربائية مباشرةً إلى حركة ميكانيكية.",
+    "explanation": "الـController يعالج الإشارات ويطبق منطق أو خوارزمية ثم يصدر أمر تحكم. العنصر الذي يحول الطاقة إلى حركة ميكانيكية هو الـActuator مثل المحرك أو الأسطوانة.",
+    "correct": "False"
+  },
+  {
+    "id": 15,
+    "number": 15,
+    "type": "tf",
+    "english": "An actuator converts an input form of energy into mechanical action.",
+    "arabic": "يحوّل المشغل شكلًا من أشكال طاقة الإدخال إلى فعل ميكانيكي.",
+    "explanation": "الـActuator هو عنصر التنفيذ الذي يحول طاقة أو أمر قيادة إلى حركة أو قوة ميكانيكية، ويأتي عادةً بعد المتحكم ومرحلة القدرة.",
+    "correct": "True"
+  },
+  {
+    "id": 16,
+    "number": 16,
+    "type": "tf",
+    "english": "The Da Vinci system is associated with robotic surgery.",
+    "arabic": "يرتبط نظام Da Vinci بالجراحة الروبوتية.",
+    "explanation": "Da Vinci من أشهر أنظمة الجراحة الروبوتية؛ ينقل أوامر الجراح إلى أدوات وأذرع دقيقة للمساعدة في الإجراءات الجراحية.",
+    "correct": "True"
+  },
+  {
+    "id": 17,
+    "number": 17,
+    "type": "tf",
+    "english": "The EksoGT exoskeleton is associated with rehabilitation applications.",
+    "arabic": "يرتبط الهيكل الخارجي EksoGT بتطبيقات إعادة التأهيل.",
+    "explanation": "EksoGT هيكل خارجي روبوتي مخصص لدعم المشي والتدريب الحركي ضمن برامج إعادة التأهيل.",
+    "correct": "True"
+  },
+  {
+    "id": 18,
+    "number": 18,
+    "type": "tf",
+    "english": "The i-LIMB is an example of a smart prosthetic hand.",
+    "arabic": "يُعد i-LIMB مثالًا على يد صناعية ذكية.",
+    "explanation": "i-LIMB يد صناعية ذكية تحتوي آليات ومحركات وتحكم يسمح بحركات وقبضات متعددة.",
+    "correct": "True"
+  },
+  {
+    "id": 19,
+    "number": 19,
+    "type": "tf",
+    "english": "Motion scaling can translate large surgeon movements into smaller robotic movements.",
+    "arabic": "يمكن لتدرج الحركة تحويل حركات الجراح الكبيرة إلى حركات روبوتية أصغر.",
+    "explanation": "Motion Scaling يحول حركة كبيرة نسبيًا من يد الجراح إلى حركة أصغر عند أداة الروبوت، ما يزيد الدقة.",
+    "correct": "True"
+  },
+  {
+    "id": 20,
+    "number": 20,
+    "type": "tf",
+    "english": "Tremor filtering is intended to preserve unwanted hand shaking.",
+    "arabic": "يهدف ترشيح الرعشة إلى الحفاظ على اهتزاز اليد غير المرغوب فيه.",
+    "explanation": "Tremor filtering هدفه تقليل الرعشة غير المقصودة من حركة يد الجراح حتى لا تنتقل إلى الأداة الروبوتية، وبالتالي يزيد الثبات والدقة.",
+    "correct": "False"
+  },
+  {
+    "id": 21,
+    "number": 21,
+    "type": "tf",
+    "english": "Wearable healthcare devices may use sensors and wireless communication.",
+    "arabic": "قد تستخدم أجهزة الرعاية الصحية القابلة للارتداء مستشعرات واتصالًا لاسلكيًا.",
+    "explanation": "الأجهزة القابلة للارتداء يمكن أن تجمع Sensors مع معالجة واتصال لاسلكي لإرسال القياسات ومتابعتها دون توصيل ثابت.",
+    "correct": "True"
+  },
+  {
+    "id": 22,
+    "number": 22,
+    "type": "tf",
+    "english": "High development cost can be a challenge when developing medical mechatronic systems.",
+    "arabic": "قد تكون تكلفة التطوير المرتفعة تحديًا عند تطوير أنظمة الميكاترونكس الطبية.",
+    "explanation": "الأجهزة الطبية تتطلب تصميمًا متعدد التخصصات واختبارات أمان وموثوقية وتوثيقًا وتنظيمًا صارمًا، ولذلك قد تكون تكلفة التطوير مرتفعة.",
+    "correct": "True"
+  },
+  {
+    "id": 23,
+    "number": 23,
+    "type": "tf",
+    "english": "Cybersecurity is unrelated to connected medical mechatronic devices.",
+    "arabic": "الأمن السيبراني غير مرتبط بأجهزة الميكاترونكس الطبية المتصلة.",
+    "explanation": "الأجهزة الطبية المتصلة قد تتعرض لاختراق أو تلاعب بالبيانات أو الأوامر، لذلك Cybersecurity جزء مهم من سلامة التصميم وليس موضوعًا منفصلًا عنها.",
+    "correct": "False"
+  },
+  {
+    "id": 24,
+    "number": 24,
+    "type": "tf",
+    "english": "Engineers designing medical devices have responsibilities related to patient safety.",
+    "arabic": "تقع على عاتق المهندسين الذين يصممون الأجهزة الطبية مسؤوليات تتعلق بسلامة المرضى.",
+    "explanation": "سلامة المريض أولوية تصميمية؛ على المهندس تحليل المخاطر ووضع وسائل حماية واختبارها لأن أخطاء القياس أو الحركة أو الجرعة قد تسبب ضررًا مباشرًا.",
+    "correct": "True"
+  },
+  {
+    "id": 25,
+    "number": 25,
+    "type": "tf",
+    "english": "An ideal op-amp has very low input resistance.",
+    "arabic": "المضخم التشغيلي المثالي له مقاومة دخل منخفضة جدًا.",
+    "explanation": "في النموذج المثالي للـOp-Amp تكون مقاومة الدخل لا نهائية تقريبًا، ولذلك يكون تيار الدخل المثالي صفرًا. المقاومة المنخفضة كانت ستحمّل مصدر الإشارة.",
+    "correct": "False"
+  },
+  {
+    "id": 26,
+    "number": 26,
+    "type": "tf",
+    "english": "The two main op-amp input terminals are inverting and non-inverting.",
+    "arabic": "طرفا الإدخال الرئيسيان للمضخم التشغيلي هما العاكس وغير العاكس.",
+    "explanation": "للـOp-Amp مدخلا إشارة: الطرف العاكس (−) والطرف غير العاكس (+). يعتمد الخرج على الفرق بين جهديهما.",
+    "correct": "True"
+  },
+  {
+    "id": 27,
+    "number": 27,
+    "type": "tf",
+    "english": "The non-inverting terminal is normally marked with a plus sign.",
+    "arabic": "عادةً ما يُشار إلى الطرف غير العاكس بعلامة زائد.",
+    "explanation": "للـOp-Amp مدخلا إشارة: الطرف العاكس (−) والطرف غير العاكس (+). يعتمد الخرج على الفرق بين جهديهما.",
+    "correct": "True"
+  },
+  {
+    "id": 28,
+    "number": 28,
+    "type": "tf",
+    "english": "The inverting terminal is normally marked with a minus sign.",
+    "arabic": "عادةً ما يُشار إلى الطرف العاكس بعلامة ناقص.",
+    "explanation": "الطرف Inverting في الـOp-Amp يُرمز له بعلامة (−). إذا ارتفع جهده بالنسبة للطرف (+) يميل الخرج إلى الاتجاه المعاكس، ومن هنا جاءت تسمية المدخل العاكس.",
+    "correct": "True"
+  },
+  {
+    "id": 29,
+    "number": 29,
+    "type": "tf",
+    "english": "An ideal op-amp has zero output resistance.",
+    "arabic": "المضخم التشغيلي المثالي له مقاومة خرج تساوي صفرًا.",
+    "explanation": "في النموذج المثالي تكون مقاومة الخرج صفرًا حتى يحافظ المضخم على جهد خرجه دون هبوط داخلي بسبب الحمل.",
+    "correct": "True"
+  },
+  {
+    "id": 30,
+    "number": 30,
+    "type": "tf",
+    "english": "An ideal op-amp draws no current at its input terminals.",
+    "arabic": "المضخم التشغيلي المثالي لا يسحب تيارًا عند أطراف الدخل.",
+    "explanation": "في النموذج المثالي تكون مقاومة دخل الـOp-Amp لا نهائية، ولذلك لا يدخل تيار إلى الطرفين (+) و(−). هذه فرضية أساسية عند تحليل دوائر الـOp-Amp المثالية.",
+    "correct": "True"
+  },
+  {
+    "id": 31,
+    "number": 31,
+    "type": "tf",
+    "english": "The differential input voltage of an ideal op-amp operating linearly is approximately zero.",
+    "arabic": "فرق جهد الدخل للمضخم التشغيلي المثالي أثناء التشغيل الخطي يساوي تقريبًا صفرًا.",
+    "explanation": "مع كسب مفتوح كبير جدًا وتغذية راجعة سالبة يعمل الـOp-Amp خطيًا بحيث V+ ≈ V−، وهي قاعدة الـVirtual Short.",
+    "correct": "True"
+  },
+  {
+    "id": 32,
+    "number": 32,
+    "type": "tf",
+    "english": "A high CMRR indicates strong rejection of common-mode signals.",
+    "arabic": "تشير قيمة CMRR المرتفعة إلى رفض قوي لإشارات الوضع المشترك.",
+    "explanation": "CMRR يقيس قدرة المضخم على رفض الإشارة المشتركة الموجودة على المدخلين مع تضخيم الفرق بينهما؛ كلما ارتفعت القيمة كان الرفض أفضل.",
+    "correct": "True"
+  },
+  {
+    "id": 33,
+    "number": 33,
+    "type": "tf",
+    "english": "CMRR describes an op-amp's ability to reject signals common to both inputs.",
+    "arabic": "تصف CMRR قدرة المضخم التشغيلي على رفض الإشارات المشتركة بين المدخلين.",
+    "explanation": "CMRR يقيس قدرة المضخم على رفض الإشارة المشتركة الموجودة على المدخلين مع تضخيم الفرق بينهما؛ كلما ارتفعت القيمة كان الرفض أفضل.",
+    "correct": "True"
+  },
+  {
+    "id": 34,
+    "number": 34,
+    "type": "tf",
+    "english": "Common-mode signals are normally identical in phase, frequency, and amplitude.",
+    "arabic": "عادةً ما تكون إشارات الوضع المشترك متطابقة في الطور والتردد والسعة.",
+    "explanation": "Common-mode يعني وجود إشارة متشابهة على المدخلين معًا. المضخم التفاضلي الجيد يحاول رفض هذا الجزء المشترك.",
+    "correct": "True"
+  },
+  {
+    "id": 35,
+    "number": 35,
+    "type": "tf",
+    "english": "Input offset voltage in a practical op-amp is exactly zero under all conditions.",
+    "arabic": "جهد الإزاحة عند الدخل في المضخم التشغيلي العملي يساوي صفرًا تمامًا في جميع الظروف.",
+    "explanation": "الـOp-Amp العملي غير مثالي؛ توجد قيمة صغيرة تسمى Input Offset Voltage تمثل فرق الجهد اللازم بين المدخلين للحصول على خرج صفري تقريبًا. لذلك ليست صفرًا تحت كل الظروف.",
+    "correct": "False"
+  },
+  {
+    "id": 36,
+    "number": 36,
+    "type": "tf",
+    "english": "The input stage of an op-amp commonly uses differential amplification.",
+    "arabic": "تستخدم مرحلة الدخل في المضخم التشغيلي عادةً التضخيم التفاضلي.",
+    "explanation": "مرحلة الدخل التفاضلية تستشعر الفرق بين V+ وV− وتساعد على رفض جزء من الإشارة المشتركة، لذلك هي أساس بنية كثير من الـOp-Amps.",
+    "correct": "True"
+  },
+  {
+    "id": 37,
+    "number": 37,
+    "type": "tf",
+    "english": "The push-pull output stage can provide relatively low output impedance.",
+    "arabic": "يمكن لمرحلة الخرج Push-Pull أن توفر معاوقة خرج منخفضة نسبيًا.",
+    "explanation": "مرحلة Push-pull تستطيع دفع وسحب التيار إلى الحمل، فتساعد على توفير مقاومة خرج منخفضة وقدرة قيادة أعلى.",
+    "correct": "True"
+  },
+  {
+    "id": 38,
+    "number": 38,
+    "type": "tf",
+    "english": "Open-loop gain is the gain of an op-amp without feedback.",
+    "arabic": "كسب الحلقة المفتوحة هو كسب المضخم التشغيلي دون تغذية راجعة.",
+    "explanation": "Open-loop gain هو كسب الـOp-Amp من دون شبكة Feedback خارجية، ويكون عادةً كبيرًا جدًا، لذلك تضبط التغذية الراجعة السالبة الكسب العملي.",
+    "correct": "True"
+  },
+  {
+    "id": 39,
+    "number": 39,
+    "type": "tf",
+    "english": "Negative feedback is used in common amplifier configurations to control gain.",
+    "arabic": "تستخدم التغذية الراجعة السالبة في تكوينات المضخم الشائعة للتحكم في الكسب.",
+    "explanation": "التغذية الراجعة السالبة تعيد جزءًا من الخرج بطريقة تقلل الخطأ بين المدخلين وتسمح بتحديد كسب مستقر بالمكونات الخارجية.",
+    "correct": "True"
+  },
+  {
+    "id": 40,
+    "number": 40,
+    "type": "tf",
+    "english": "An ideal inverting amplifier has a negative voltage gain.",
+    "arabic": "المضخم العاكس المثالي له كسب جهد سالب.",
+    "explanation": "في المضخم العاكس يكون الكسب المثالي Av = −Rf/Rin؛ السالب يعني انقلاب القطبية أو طور 180°.",
+    "correct": "True"
+  },
+  {
+    "id": 41,
+    "number": 41,
+    "type": "tf",
+    "english": "The negative sign of an inverting amplifier gain indicates a phase reversal.",
+    "arabic": "تشير الإشارة السالبة لكسب المضخم العاكس إلى انعكاس في الطور.",
+    "explanation": "في المضخم العاكس يكون الكسب المثالي Av = −Rf/Rin؛ السالب يعني انقلاب القطبية أو طور 180°.",
+    "correct": "True"
+  },
+  {
+    "id": 42,
+    "number": 42,
+    "type": "tf",
+    "english": "In an inverting amplifier, the signal is applied to the inverting input through an input resistor.",
+    "arabic": "في المضخم العاكس، تُطبّق الإشارة على المدخل العاكس من خلال مقاومة دخل.",
+    "explanation": "في المضخم العاكس يكون الكسب المثالي Av = −Rf/Rin؛ السالب يعني انقلاب القطبية أو طور 180°.",
+    "correct": "True"
+  },
+  {
+    "id": 43,
+    "number": 43,
+    "type": "tf",
+    "english": "In a non-inverting amplifier, the input signal is connected to the non-inverting terminal.",
+    "arabic": "في المضخم غير العاكس، تُوصل إشارة الدخل بالطرف غير العاكس.",
+    "explanation": "للـOp-Amp مدخلا إشارة: الطرف العاكس (−) والطرف غير العاكس (+). يعتمد الخرج على الفرق بين جهديهما.",
+    "correct": "True"
+  },
+  {
+    "id": 44,
+    "number": 44,
+    "type": "tf",
+    "english": "A non-inverting amplifier produces an output with the same polarity as its input.",
+    "arabic": "ينتج المضخم غير العاكس خرجًا له نفس قطبية الدخل.",
+    "explanation": "للـOp-Amp مدخلا إشارة: الطرف العاكس (−) والطرف غير العاكس (+). يعتمد الخرج على الفرق بين جهديهما.",
+    "correct": "True"
+  },
+  {
+    "id": 45,
+    "number": 45,
+    "type": "tf",
+    "english": "A voltage follower is also called a unity-gain buffer.",
+    "arabic": "متابع الجهد يسمى أيضًا مخزنًا مؤقتًا بكسب يساوي الواحد.",
+    "explanation": "Voltage Follower كسبه يقارب 1، لكنه مفيد كـBuffer بسبب مقاومة دخل عالية ومقاومة خرج منخفضة، فيقلل Loading بين المراحل.",
+    "correct": "True"
+  },
+  {
+    "id": 46,
+    "number": 46,
+    "type": "tf",
+    "english": "A voltage follower is useful for reducing loading between circuit stages.",
+    "arabic": "متابع الجهد مفيد لتقليل تأثير التحميل بين مراحل الدائرة.",
+    "explanation": "Voltage Follower كسبه يقارب 1، لكنه مفيد كـBuffer بسبب مقاومة دخل عالية ومقاومة خرج منخفضة، فيقلل Loading بين المراحل.",
+    "correct": "True"
+  },
+  {
+    "id": 47,
+    "number": 47,
+    "type": "tf",
+    "english": "A summing amplifier can combine several input voltages.",
+    "arabic": "يمكن للمضخم الجامع دمج عدة جهود دخل.",
+    "explanation": "Summing Amplifier يجمع مساهمات عدة إشارات دخل عبر مقاومات ويعطي خرجًا يمثل مجموعها الموزون.",
+    "correct": "True"
+  },
+  {
+    "id": 48,
+    "number": 48,
+    "type": "tf",
+    "english": "A difference amplifier is also known as a subtractor.",
+    "arabic": "المضخم التفاضلي يُعرف أيضًا باسم الطارح.",
+    "explanation": "Difference Amplifier أو Subtractor يضخم الفرق بين إشارتين، ويمكنه رفض الإشارة المشتركة عند اختيار نسب المقاومات بصورة صحيحة.",
+    "correct": "True"
+  },
+  {
+    "id": 49,
+    "number": 49,
+    "type": "tf",
+    "english": "An integrator produces an output related to the accumulated input over time.",
+    "arabic": "ينتج المكامل خرجًا مرتبطًا بتراكم إشارة الدخل مع الزمن.",
+    "explanation": "الـIntegrator يجعل الخرج متناسبًا مع التكامل الزمني للدخل؛ المكثف في مسار الـFeedback يشحن ويفرغ، لذلك الدخل الثابت ينتج Ramp والموجة المربعة قد تنتج موجة مثلثية.",
+    "correct": "True"
+  },
+  {
+    "id": 50,
+    "number": 50,
+    "type": "tf",
+    "english": "In an ideal op-amp integrator, the feedback component is a capacitor.",
+    "arabic": "في مكامل مضخم تشغيلي مثالي يكون عنصر التغذية الراجعة مكثفًا.",
+    "explanation": "الـIntegrator يجعل الخرج متناسبًا مع التكامل الزمني للدخل؛ المكثف في مسار الـFeedback يشحن ويفرغ، لذلك الدخل الثابت ينتج Ramp والموجة المربعة قد تنتج موجة مثلثية.",
+    "correct": "True"
+  },
+  {
+    "id": 51,
+    "number": 51,
+    "type": "tf",
+    "english": "A constant input to an inverting integrator can produce a ramp output.",
+    "arabic": "يمكن لدخل ثابت إلى مكامل عاكس أن ينتج خرجًا على شكل Ramp.",
+    "explanation": "الـIntegrator يجعل الخرج متناسبًا مع التكامل الزمني للدخل؛ المكثف في مسار الـFeedback يشحن ويفرغ، لذلك الدخل الثابت ينتج Ramp والموجة المربعة قد تنتج موجة مثلثية.",
+    "correct": "True"
+  },
+  {
+    "id": 52,
+    "number": 52,
+    "type": "tf",
+    "english": "A square-wave input can be converted into a triangular waveform by an integrator.",
+    "arabic": "يمكن للمكامل تحويل موجة مربعة إلى موجة مثلثية.",
+    "explanation": "الـIntegrator يجعل الخرج متناسبًا مع التكامل الزمني للدخل؛ المكثف في مسار الـFeedback يشحن ويفرغ، لذلك الدخل الثابت ينتج Ramp والموجة المربعة قد تنتج موجة مثلثية.",
+    "correct": "True"
+  },
+  {
+    "id": 53,
+    "number": 53,
+    "type": "tf",
+    "english": "A practical integrator may include a resistor in parallel with the feedback capacitor.",
+    "arabic": "قد يحتوي المكامل العملي على مقاومة على التوازي مع مكثف التغذية الراجعة.",
+    "explanation": "الـIntegrator يجعل الخرج متناسبًا مع التكامل الزمني للدخل؛ المكثف في مسار الـFeedback يشحن ويفرغ، لذلك الدخل الثابت ينتج Ramp والموجة المربعة قد تنتج موجة مثلثية.",
+    "correct": "True"
+  },
+  {
+    "id": 54,
+    "number": 54,
+    "type": "tf",
+    "english": "The resistor in a practical integrator can help reduce saturation caused by offsets and bias currents.",
+    "arabic": "يمكن للمقاومة في المكامل العملي أن تساعد في تقليل التشبع الناتج عن الإزاحات وتيارات الانحياز.",
+    "explanation": "الـIntegrator يجعل الخرج متناسبًا مع التكامل الزمني للدخل؛ المكثف في مسار الـFeedback يشحن ويفرغ، لذلك الدخل الثابت ينتج Ramp والموجة المربعة قد تنتج موجة مثلثية.",
+    "correct": "True"
+  },
+  {
+    "id": 55,
+    "number": 55,
+    "type": "tf",
+    "english": "A differentiator produces an output related to the rate of change of its input.",
+    "arabic": "ينتج المشتق خرجًا مرتبطًا بمعدل تغير الدخل.",
+    "explanation": "الـDifferentiator يجعل الخرج متناسبًا مع معدل تغير الدخل dVin/dt. لأنه يزيد استجابته للتغيرات السريعة فقد يضخم الضوضاء عالية التردد، لذلك تضاف مقاومات لتحديد الكسب.",
+    "correct": "True"
+  },
+  {
+    "id": 56,
+    "number": 56,
+    "type": "tf",
+    "english": "The input component of a basic op-amp differentiator is a capacitor.",
+    "arabic": "عنصر الدخل في مشتق مضخم تشغيلي أساسي هو مكثف.",
+    "explanation": "الـDifferentiator يجعل الخرج متناسبًا مع معدل تغير الدخل dVin/dt. لأنه يزيد استجابته للتغيرات السريعة فقد يضخم الضوضاء عالية التردد، لذلك تضاف مقاومات لتحديد الكسب.",
+    "correct": "True"
+  },
+  {
+    "id": 57,
+    "number": 57,
+    "type": "tf",
+    "english": "Differentiators can be sensitive to high-frequency noise.",
+    "arabic": "يمكن أن تكون دوائر الاشتقاق حساسة للضوضاء عالية التردد.",
+    "explanation": "الـDifferentiator يجعل الخرج متناسبًا مع معدل تغير الدخل dVin/dt. لأنه يزيد استجابته للتغيرات السريعة فقد يضخم الضوضاء عالية التردد، لذلك تضاف مقاومات لتحديد الكسب.",
+    "correct": "True"
+  },
+  {
+    "id": 58,
+    "number": 58,
+    "type": "tf",
+    "english": "A practical differentiator may add resistance to limit excessive high-frequency gain.",
+    "arabic": "قد يضيف المشتق العملي مقاومة للحد من الكسب المفرط عند الترددات العالية.",
+    "explanation": "الـDifferentiator يجعل الخرج متناسبًا مع معدل تغير الدخل dVin/dt. لأنه يزيد استجابته للتغيرات السريعة فقد يضخم الضوضاء عالية التردد، لذلك تضاف مقاومات لتحديد الكسب.",
+    "correct": "True"
+  },
+  {
+    "id": 59,
+    "number": 59,
+    "type": "tf",
+    "english": "Automation can reduce the amount of manual intervention required in a process.",
+    "arabic": "يمكن للأتمتة تقليل مقدار التدخل اليدوي المطلوب في العملية.",
+    "explanation": "الأتمتة تقلل التدخل اليدوي المستمر باستخدام حساسات ومنطق تحكم ومشغلات، وقد تحسن السرعة والدقة والتكرارية.",
+    "correct": "True"
+  },
+  {
+    "id": 60,
+    "number": 60,
+    "type": "tf",
+    "english": "Automation is limited to electrical methods only.",
+    "arabic": "الأتمتة تقتصر على الطرق الكهربائية فقط.",
+    "explanation": "الأتمتة قد تكون ميكانيكية أو هيدروليكية أو هوائية أو كهربائية أو إلكترونية وبرمجية، وغالبًا تجمع المنظومة أكثر من تقنية.",
+    "correct": "False"
+  },
+  {
+    "id": 61,
+    "number": 61,
+    "type": "tf",
+    "english": "Mechanical systems can be used as part of an automated process.",
+    "arabic": "يمكن استخدام الأنظمة الميكانيكية كجزء من عملية آلية.",
+    "explanation": "يمكن أن تكون الأتمتة ميكانيكية بالكامل أو جزئيًا، مثل استخدام كامات وتروس وروابط لتنفيذ حركة أو تسلسل تلقائي. الأتمتة تُعرّف بطريقة تنفيذ العملية لا بنوع الطاقة فقط.",
+    "correct": "True"
+  },
+  {
+    "id": 62,
+    "number": 62,
+    "type": "tf",
+    "english": "Hydraulic and pneumatic methods can also be used for automation.",
+    "arabic": "يمكن أيضًا استخدام الطرق الهيدروليكية والهوائية في الأتمتة.",
+    "explanation": "الهيدروليك يستخدم سائلًا مضغوطًا لنقل القدرة وتوليد قوة أو عزم ميكانيكي، وهو مناسب خصوصًا للتطبيقات التي تحتاج قوة كبيرة.",
+    "correct": "True"
+  },
+  {
+    "id": 63,
+    "number": 63,
+    "type": "tf",
+    "english": "Solid-state control systems commonly use semiconductor devices.",
+    "arabic": "تستخدم أنظمة التحكم بالحالة الصلبة عادةً أجهزة أشباه الموصلات.",
+    "explanation": "Solid-state control يعتمد على أشباه الموصلات بدل الملامسات الميكانيكية، ولذلك يمكن أن يحقق تبديلًا أسرع وعمرًا أطول وتآكلًا أقل.",
+    "correct": "True"
+  },
+  {
+    "id": 64,
+    "number": 64,
+    "type": "tf",
+    "english": "Relay control systems depend on electromagnetic switching devices.",
+    "arabic": "تعتمد أنظمة التحكم بالريليه على أجهزة تبديل كهرومغناطيسية.",
+    "explanation": "الـRelay الكهروميكانيكي يحتوي Coil تولد مجالًا مغناطيسيًا وArmature متحركًا يغيّر حالة الـContacts للتحكم في دائرة أخرى.",
+    "correct": "True"
+  },
+  {
+    "id": 65,
+    "number": 65,
+    "type": "tf",
+    "english": "An electromagnetic relay includes a coil and contacts.",
+    "arabic": "يحتوي الريليه الكهرومغناطيسي على ملف ونقاط تلامس.",
+    "explanation": "الـRelay الكهروميكانيكي يحتوي Coil تولد مجالًا مغناطيسيًا وArmature متحركًا يغيّر حالة الـContacts للتحكم في دائرة أخرى.",
+    "correct": "True"
+  },
+  {
+    "id": 66,
+    "number": 66,
+    "type": "tf",
+    "english": "The armature of a relay is a moving part that operates the contacts.",
+    "arabic": "الـArmature في الريليه جزء متحرك يقوم بتشغيل نقاط التلامس.",
+    "explanation": "الـRelay الكهروميكانيكي يحتوي Coil تولد مجالًا مغناطيسيًا وArmature متحركًا يغيّر حالة الـContacts للتحكم في دائرة أخرى.",
+    "correct": "True"
+  },
+  {
+    "id": 67,
+    "number": 67,
+    "type": "tf",
+    "english": "A normally open contact is open when its relay coil is not energized.",
+    "arabic": "نقطة التلامس Normally Open تكون مفتوحة عندما لا يكون ملف الريليه مُغذّى.",
+    "explanation": "الـRelay الكهروميكانيكي يحتوي Coil تولد مجالًا مغناطيسيًا وArmature متحركًا يغيّر حالة الـContacts للتحكم في دائرة أخرى.",
+    "correct": "True"
+  },
+  {
+    "id": 68,
+    "number": 68,
+    "type": "tf",
+    "english": "A normally closed contact is closed when its relay coil is not energized.",
+    "arabic": "نقطة التلامس Normally Closed تكون مغلقة عندما لا يكون ملف الريليه مُغذّى.",
+    "explanation": "الـRelay الكهروميكانيكي يحتوي Coil تولد مجالًا مغناطيسيًا وArmature متحركًا يغيّر حالة الـContacts للتحكم في دائرة أخرى.",
+    "correct": "True"
+  },
+  {
+    "id": 69,
+    "number": 69,
+    "type": "tf",
+    "english": "Energizing a relay coil can cause a normally open contact to close.",
+    "arabic": "تغذية ملف الريليه يمكن أن تؤدي إلى إغلاق نقطة تلامس Normally Open.",
+    "explanation": "الـRelay الكهروميكانيكي يحتوي Coil تولد مجالًا مغناطيسيًا وArmature متحركًا يغيّر حالة الـContacts للتحكم في دائرة أخرى.",
+    "correct": "True"
+  },
+  {
+    "id": 70,
+    "number": 70,
+    "type": "tf",
+    "english": "A ladder diagram is another name for a relay logic diagram.",
+    "arabic": "مخطط السلم هو اسم آخر لمخطط منطق الريليه.",
+    "explanation": "الـRelay الكهروميكانيكي يحتوي Coil تولد مجالًا مغناطيسيًا وArmature متحركًا يغيّر حالة الـContacts للتحكم في دائرة أخرى.",
+    "correct": "True"
+  },
+  {
+    "id": 71,
+    "number": 71,
+    "type": "tf",
+    "english": "The vertical lines in a ladder diagram represent power rails.",
+    "arabic": "الخطوط الرأسية في مخطط السلم تمثل قضبان القدرة.",
+    "explanation": "Ladder Diagram يُقرأ عادةً من اليسار إلى اليمين بين Power Rails رأسيين، والخطوط الأفقية تسمى Rungs؛ الشروط توضع غالبًا يسارًا والخرج يمينًا.",
+    "correct": "True"
+  },
+  {
+    "id": 72,
+    "number": 72,
+    "type": "tf",
+    "english": "The horizontal control lines in a ladder diagram are called rungs.",
+    "arabic": "خطوط التحكم الأفقية في مخطط السلم تُسمى Rungs.",
+    "explanation": "Ladder Diagram يُقرأ عادةً من اليسار إلى اليمين بين Power Rails رأسيين، والخطوط الأفقية تسمى Rungs؛ الشروط توضع غالبًا يسارًا والخرج يمينًا.",
+    "correct": "True"
+  },
+  {
+    "id": 73,
+    "number": 73,
+    "type": "tf",
+    "english": "Input devices are generally positioned toward the left side of a ladder rung.",
+    "arabic": "توضع أجهزة الإدخال عمومًا ناحية الجانب الأيسر من الـRung.",
+    "explanation": "Ladder Diagram يُقرأ عادةً من اليسار إلى اليمين بين Power Rails رأسيين، والخطوط الأفقية تسمى Rungs؛ الشروط توضع غالبًا يسارًا والخرج يمينًا.",
+    "correct": "True"
+  },
+  {
+    "id": 74,
+    "number": 74,
+    "type": "tf",
+    "english": "Output devices are generally positioned toward the right side of a ladder rung.",
+    "arabic": "توضع أجهزة الإخراج عمومًا ناحية الجانب الأيمن من الـRung.",
+    "explanation": "Ladder Diagram يُقرأ عادةً من اليسار إلى اليمين بين Power Rails رأسيين، والخطوط الأفقية تسمى Rungs؛ الشروط توضع غالبًا يسارًا والخرج يمينًا.",
+    "correct": "True"
+  },
+  {
+    "id": 75,
+    "number": 75,
+    "type": "tf",
+    "english": "Current flow in a conventional ladder representation is shown from left to right.",
+    "arabic": "يُمثّل تدفق التيار في مخطط السلم التقليدي من اليسار إلى اليمين.",
+    "explanation": "Ladder Diagram يُقرأ عادةً من اليسار إلى اليمين بين Power Rails رأسيين، والخطوط الأفقية تسمى Rungs؛ الشروط توضع غالبًا يسارًا والخرج يمينًا.",
+    "correct": "True"
+  },
+  {
+    "id": 76,
+    "number": 76,
+    "type": "tf",
+    "english": "Rung numbers help provide references for individual control lines.",
+    "arabic": "تساعد أرقام الـRungs في توفير مراجع لخطوط التحكم الفردية.",
+    "explanation": "ترقيم الـRungs يعطي مرجعًا واضحًا لكل سطر من منطق التحكم، ما يسهل القراءة والصيانة واستكشاف الأعطال والإشارة إلى السطر المقصود أثناء التوثيق.",
+    "correct": "True"
+  },
+  {
+    "id": 77,
+    "number": 77,
+    "type": "tf",
+    "english": "A pushbutton can be used as an input device in a control circuit.",
+    "arabic": "يمكن استخدام زر ضغط كجهاز إدخال في دائرة تحكم.",
+    "explanation": "الـPushbutton عنصر Input يعطي أمرًا يدويًا مثل Start أو Stop إلى دائرة التحكم.",
+    "correct": "True"
+  },
+  {
+    "id": 78,
+    "number": 78,
+    "type": "tf",
+    "english": "A limit switch can detect the end or position of mechanical movement.",
+    "arabic": "يمكن لمفتاح النهاية اكتشاف نهاية الحركة الميكانيكية أو موضعها.",
+    "explanation": "Limit Switch يكتشف وصول جزء ميكانيكي إلى موضع أو نهاية مشوار ويعطي إشارة للدائرة.",
+    "correct": "True"
+  },
+  {
+    "id": 79,
+    "number": 79,
+    "type": "tf",
+    "english": "A pilot light can indicate the operating status of equipment.",
+    "arabic": "يمكن للمصباح الإشاري توضيح حالة تشغيل المعدات.",
+    "explanation": "Pilot Light عنصر Output بصري يوضح حالة مثل RUN أو FAULT أو وجود التغذية.",
+    "correct": "True"
+  },
+  {
+    "id": 80,
+    "number": 80,
+    "type": "tf",
+    "english": "An overload contact can help protect a motor from excessive current.",
+    "arabic": "يمكن لنقطة تلامس الحمل الزائد المساعدة في حماية المحرك من التيار الزائد.",
+    "explanation": "Overload protection تفصل دائرة التحكم عند استمرار تيار زائد لحماية المحرك من التسخين والضرر.",
+    "correct": "True"
+  },
+  {
+    "id": 81,
+    "number": 81,
+    "type": "tf",
+    "english": "A jog control is intended to operate a motor temporarily while the command is active.",
+    "arabic": "تحكم Jog مخصص لتشغيل المحرك مؤقتًا أثناء استمرار أمر التشغيل.",
+    "explanation": "Jog Control يشغل المحرك مؤقتًا فقط أثناء استمرار الأمر، ويستخدم للتحريك التدريجي أثناء الضبط أو التموضع.",
+    "correct": "True"
+  },
+  {
+    "id": 82,
+    "number": 82,
+    "type": "tf",
+    "english": "A seal-in circuit can keep a motor energized after the start button is released.",
+    "arabic": "يمكن لدائرة Seal-in إبقاء المحرك مُغذّى بعد تحرير زر البدء.",
+    "explanation": "Seal-in أو Holding circuit يستخدم Contact مساعدًا بالتوازي مع زر Start للحفاظ على تغذية الـCoil بعد ترك الزر، إلى أن يفتح Stop أو حماية أخرى.",
+    "correct": "True"
+  },
+  {
+    "id": 83,
+    "number": 83,
+    "type": "tf",
+    "english": "Interlocking is used to prevent incompatible operations from occurring together.",
+    "arabic": "يستخدم Interlocking لمنع العمليات غير المتوافقة من الحدوث معًا.",
+    "explanation": "Interlocking يمنع وظيفتين متعارضتين مثل Forward وReverse من العمل في الوقت نفسه، فيحمي الدائرة والمعدة.",
+    "correct": "True"
+  },
+  {
+    "id": 84,
+    "number": 84,
+    "type": "tf",
+    "english": "Forward and reverse motor commands may require electrical interlocking.",
+    "arabic": "قد تتطلب أوامر تشغيل المحرك للأمام والعكس Interlocking كهربائيًا.",
+    "explanation": "Interlocking يمنع وظيفتين متعارضتين مثل Forward وReverse من العمل في الوقت نفسه، فيحمي الدائرة والمعدة.",
+    "correct": "True"
+  },
+  {
+    "id": 85,
+    "number": 85,
+    "type": "tf",
+    "english": "Output devices are normally connected in series in relay ladder logic.",
+    "arabic": "تُوصل أجهزة الإخراج عادةً على التوالي في منطق السلم بالريليه.",
+    "explanation": "في Ladder Logic توضع الشروط والـContacts حسب المنطق المطلوب، بينما يكون عنصر الخرج مثل Coil عادةً في نهاية الـRung ناحية اليمين. لا توجد قاعدة تقول إن أجهزة الخرج نفسها توصل عادةً على التوالي.",
+    "correct": "False"
+  },
+  {
+    "id": 86,
+    "number": 86,
+    "type": "tf",
+    "english": "A relay coil is normally treated as an output element in ladder logic.",
+    "arabic": "يُعامل ملف الريليه عادةً كعنصر إخراج في منطق السلم.",
+    "explanation": "الـRelay الكهروميكانيكي يحتوي Coil تولد مجالًا مغناطيسيًا وArmature متحركًا يغيّر حالة الـContacts للتحكم في دائرة أخرى.",
+    "correct": "True"
+  },
+  {
+    "id": 87,
+    "number": 87,
+    "type": "tf",
+    "english": "A limit switch is normally considered an input rather than an output.",
+    "arabic": "يُعتبر مفتاح النهاية عادةً مدخلًا وليس مخرجًا.",
+    "explanation": "Limit Switch يكتشف وصول جزء ميكانيكي إلى موضع أو نهاية مشوار ويعطي إشارة للدائرة.",
+    "correct": "True"
+  },
+  {
+    "id": 88,
+    "number": 88,
+    "type": "tf",
+    "english": "A pilot light is primarily a visual indication device.",
+    "arabic": "المصباح الإشاري هو في الأساس جهاز بيان بصري.",
+    "explanation": "Pilot Light عنصر Output بصري يوضح حالة مثل RUN أو FAULT أو وجود التغذية.",
+    "correct": "True"
+  },
+  {
+    "id": 89,
+    "number": 89,
+    "type": "tf",
+    "english": "Solid-state controls can provide faster switching than conventional electromechanical relays.",
+    "arabic": "يمكن للتحكم بالحالة الصلبة توفير تبديل أسرع من الريليهات الكهروميكانيكية التقليدية.",
+    "explanation": "Solid-state control يعتمد على أشباه الموصلات بدل الملامسات الميكانيكية، ولذلك يمكن أن يحقق تبديلًا أسرع وعمرًا أطول وتآكلًا أقل.",
+    "correct": "True"
+  },
+  {
+    "id": 90,
+    "number": 90,
+    "type": "tf",
+    "english": "Medical device software should be validated for intended and safe operation.",
+    "arabic": "يجب التحقق من برمجيات الأجهزة الطبية للتأكد من التشغيل المقصود والآمن.",
+    "explanation": "Software Validation تهدف لإثبات أن البرنامج يحقق الاستخدام المقصود ويعمل بأمان عبر اختبار المتطلبات والحالات الحدية والأخطاء.",
+    "correct": "True"
+  },
+  {
+    "id": 91,
+    "number": 91,
+    "type": "tf",
+    "english": "Electrical safety testing is intended to identify electrical hazards to users and patients.",
+    "arabic": "يهدف اختبار السلامة الكهربائية إلى تحديد المخاطر الكهربائية على المستخدمين والمرضى.",
+    "explanation": "اختبارات السلامة الكهربائية تبحث عن مخاطر مثل تيارات التسريب والعزل غير الكافي والصدمة الكهربائية والتأريض غير السليم.",
+    "correct": "True"
+  },
+  {
+    "id": 92,
+    "number": 92,
+    "type": "tf",
+    "english": "Data recording can support traceability of patient data and device performance.",
+    "arabic": "يمكن لتسجيل البيانات دعم إمكانية تتبع بيانات المرضى وأداء الجهاز.",
+    "explanation": "تسجيل البيانات يدعم Traceability لأنه يوفر سجلًا زمنيًا لأداء الجهاز وبيانات المريض، ما يساعد في المتابعة وتحليل الأعطال.",
+    "correct": "True"
+  },
+  {
+    "id": 93,
+    "number": 93,
+    "type": "tf",
+    "english": "A medical device can ignore international safety requirements if it uses software.",
+    "arabic": "يمكن للجهاز الطبي تجاهل متطلبات السلامة الدولية إذا كان يستخدم برمجيات.",
+    "explanation": "وجود Software لا يلغي متطلبات السلامة أو المعايير الطبية. البرنامج نفسه يحتاج Validation وإدارة مخاطر، إلى جانب اختبارات السلامة الكهربائية والميكانيكية والحيوية المناسبة.",
+    "correct": "False"
+  },
+  {
+    "id": 94,
+    "number": 94,
+    "type": "tf",
+    "english": "Redundancy means providing backup capability for critical functions.",
+    "arabic": "التكرار الاحتياطي Redundancy يعني توفير قدرة احتياطية للوظائف الحرجة.",
+    "explanation": "Redundancy تعني توفير مسار أو مكوّن بديل لوظيفة حرجة حتى لا يؤدي عطل منفرد بالضرورة إلى فقد الوظيفة الآمنة.",
+    "correct": "True"
+  },
+  {
+    "id": 95,
+    "number": 95,
+    "type": "tf",
+    "english": "A sensor in a closed-loop system measures an output for feedback.",
+    "arabic": "يقيس المستشعر في نظام الحلقة المغلقة خرجًا لاستخدامه كتغذية راجعة.",
+    "explanation": "في الحلقة المغلقة يُقاس الخرج ويعاد للمتحكم، فيحسب الفرق عن القيمة المطلوبة ويعدل أمره. لذلك يمكن للـFeedback تحسين الدقة وتعويض الاضطرابات.",
+    "correct": "True"
+  },
+  {
+    "id": 96,
+    "number": 96,
+    "type": "tf",
+    "english": "A closed-loop system normally has no means of detecting output error.",
+    "arabic": "نظام الحلقة المغلقة لا يملك عادةً وسيلة لاكتشاف خطأ الخرج.",
+    "explanation": "الـClosed-loop يقيس الخرج بواسطة Sensor ويعيد القياس كـFeedback، لذلك يستطيع اكتشاف الفرق بين المطلوب والفعلي. غياب هذه القدرة يناقض فكرة الحلقة المغلقة.",
+    "correct": "False"
+  },
+  {
+    "id": 97,
+    "number": 97,
+    "type": "tf",
+    "english": "An open-loop system generally does not use output feedback for correction.",
+    "arabic": "نظام الحلقة المفتوحة لا يستخدم عمومًا تغذية راجعة من الخرج لإجراء التصحيح.",
+    "explanation": "الـOpen-loop ينفذ أمر التحكم من دون استخدام قياس الخرج للتصحيح، ولذلك لا يعرف تلقائيًا مقدار الخطأ الناتج عن اضطراب أو تغير حمل.",
+    "correct": "True"
+  },
+  {
+    "id": 98,
+    "number": 98,
+    "type": "tf",
+    "english": "Feedback can improve the accuracy of a control system.",
+    "arabic": "يمكن للتغذية الراجعة تحسين دقة نظام التحكم.",
+    "explanation": "Feedback يعيد قياس الخرج إلى المتحكم، فيتيح تقليل الفرق بين المطلوب والفعلي وتحسين الدقة.",
+    "correct": "True"
+  },
+  {
+    "id": 99,
+    "number": 99,
+    "type": "tf",
+    "english": "Medical mechatronics aims to create smart, precise, and automated technologies.",
+    "arabic": "تهدف الميكاترونكس الطبية إلى إنشاء تقنيات ذكية ودقيقة وآلية.",
+    "explanation": "Medical Mechatronics تدمج Sensors وControllers وActuators والبرمجيات لبناء تقنيات طبية أكثر ذكاءً ودقة وأتمتة، مثل الروبوتات الجراحية والأطراف الذكية وأنظمة المراقبة.",
+    "correct": "True"
+  },
+  {
+    "id": 100,
+    "number": 100,
+    "type": "tf",
+    "english": "The main goal of healthcare mechatronics is to eliminate the need for all healthcare professionals.",
+    "arabic": "الهدف الرئيسي لميكاترونكس الرعاية الصحية هو إلغاء الحاجة إلى جميع المتخصصين في الرعاية الصحية.",
+    "explanation": "Healthcare Mechatronics تهدف إلى دعم التشخيص والعلاج والمراقبة وإعادة التأهيل بأنظمة ذكية ودقيقة وآلية، لا إلى إلغاء دور الأطباء أو باقي العاملين الصحيين.",
+    "correct": "False"
+  },
+  {
+    "id": 101,
+    "number": 1,
+    "type": "mcq",
+    "english": "Which combination best describes a healthcare mechatronic system?",
+    "arabic": "أي مجموعة تصف نظام ميكاترونكس للرعاية الصحية بأفضل شكل؟",
+    "explanation": "الإجابة: B) Mechanical components, electronics, control, and computing. نظام Healthcare Mechatronics يجمع الميكانيكا والإلكترونيات والتحكم والحوسبة في منظومة واحدة تقيس الحالة وتعالجها ثم تنفذ فعلًا مناسبًا.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Only mechanical gears",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Mechanical components, electronics, control, and computing",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Only biological tissue",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Paper documentation",
+        "meaning": ""
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 102,
+    "number": 2,
+    "type": "mcq",
+    "english": "Which application is most closely associated with rehabilitation robotics?",
+    "arabic": "أي تطبيق يرتبط أكثر بروبوتات إعادة التأهيل؟",
+    "explanation": "الإجابة المعتمدة في بنك الأسئلة: A) MRI scanning. ملاحظة مهمة: يُحتمل أن تكون الإجابة الموجودة في مفتاح الإجابات غير صحيحة؛ لأن Rehabilitation Robotics ترتبط بالروبوتات المستخدمة في إعادة التأهيل ومساعدة المريض على الحركة، ولذلك فإن الإجابة الصحيحة علميًا هي: B) Robotic exoskeletons.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "MRI scanning",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Robotic exoskeletons",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Paper records",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Manual thermometers",
+        "meaning": ""
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 103,
+    "number": 3,
+    "type": "mcq",
+    "english": "Which component normally detects a physical variable in a mechatronic system?",
+    "arabic": "أي مكون يكتشف عادةً متغيرًا فيزيائيًا في نظام ميكاترونكس؟",
+    "explanation": "الإجابة: D) Sensor. الـSensor هو العنصر الذي يقيس متغيرًا فيزيائيًا أو فسيولوجيًا ويحوّله إلى إشارة يمكن للنظام قراءتها.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Relay contact",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Actuator",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Power rail",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Sensor",
+        "meaning": ""
+      }
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 104,
+    "number": 4,
+    "type": "mcq",
+    "english": "Which component processes signals according to programmed logic?",
+    "arabic": "أي مكون يعالج الإشارات وفقًا لمنطق مبرمج؟",
+    "explanation": "الإجابة: C) Controller. الـController يعالج بيانات الحساسات وفق منطق أو خوارزمية ثم يحدد Control Action المناسب.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Pilot light",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Hydraulic cylinder",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Controller",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Spring",
+        "meaning": ""
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": 105,
+    "number": 5,
+    "type": "mcq",
+    "english": "Which actuator category uses pressurized fluid?",
+    "arabic": "أي فئة من المشغلات تستخدم سائلًا مضغوطًا؟",
+    "explanation": "الإجابة: B) Hydraulic. الهيدروليك يستخدم سائلًا مضغوطًا لنقل القدرة وتوليد قوة أو عزم ميكانيكي، وهو مناسب خصوصًا للتطبيقات التي تحتاج قوة كبيرة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Optical",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Hydraulic",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Magnetic memory",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Capacitive",
+        "meaning": ""
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 106,
+    "number": 6,
+    "type": "mcq",
+    "english": "Which actuator is commonly described as fast and lightweight?",
+    "arabic": "أي مشغل يوصف عادةً بأنه سريع وخفيف الوزن؟",
+    "explanation": "الإجابة: A) Pneumatic. النيوماتيك يستخدم هواءً مضغوطًا، ويتميز عادةً بسرعة الحركة وبنية خفيفة وبسيطة نسبيًا مقارنة بالهيدروليك.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Pneumatic",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Hydraulic",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Manual",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Thermal",
+        "meaning": ""
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 107,
+    "number": 7,
+    "type": "mcq",
+    "english": "What is a major purpose of feedback in medical devices?",
+    "arabic": "ما أحد الأهداف الرئيسية للتغذية الراجعة في الأجهزة الطبية؟",
+    "explanation": "الإجابة: D) Correct errors. Feedback يعيد قياس الخرج إلى المتحكم، فيتيح تقليل الفرق بين المطلوب والفعلي وتحسين الدقة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Disable control",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Increase paperwork",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Remove all sensors",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Correct errors",
+        "meaning": ""
+      }
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 108,
+    "number": 8,
+    "type": "mcq",
+    "english": "What is the defining feature of a closed-loop control system?",
+    "arabic": "ما السمة المميزة لنظام التحكم ذي الحلقة المغلقة؟",
+    "explanation": "الإجابة: C) It uses output feedback. في الحلقة المغلقة يُقاس الخرج ويعاد للمتحكم، فيحسب الفرق عن القيمة المطلوبة ويعدل أمره. لذلك يمكن للـFeedback تحسين الدقة وتعويض الاضطرابات.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "It never measures output",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "It has no controller",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "It uses output feedback",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "It cannot detect disturbances",
+        "meaning": ""
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": 109,
+    "number": 9,
+    "type": "mcq",
+    "english": "Which feature moves a failed system toward a safer condition?",
+    "arabic": "أي خاصية تنقل النظام الذي حدث فيه عطل إلى حالة أكثر أمانًا؟",
+    "explanation": "الإجابة: B) Fail-safe design. Fail-safe ينقل النظام عند العطل إلى حالة أكثر أمانًا بدل تركه في حالة قد تسبب ضررًا.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Open-loop gain",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Fail-safe design",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Motion scaling",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Data recording",
+        "meaning": ""
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 110,
+    "number": 10,
+    "type": "mcq",
+    "english": "Why is redundancy used in critical medical equipment?",
+    "arabic": "لماذا يستخدم التكرار الاحتياطي في المعدات الطبية الحرجة؟",
+    "explanation": "الإجابة: A) To provide backup capability. Redundancy تعني توفير مسار أو مكوّن بديل لوظيفة حرجة حتى لا يؤدي عطل منفرد بالضرورة إلى فقد الوظيفة الآمنة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "To provide backup capability",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "To increase manual work",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "To eliminate sensors",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "To reduce all monitoring",
+        "meaning": ""
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 111,
+    "number": 11,
+    "type": "mcq",
+    "english": "Which system is associated with robotic surgery?",
+    "arabic": "أي نظام يرتبط بالجراحة الروبوتية؟",
+    "explanation": "الإجابة: D) Da Vinci. Da Vinci من أشهر أنظمة الجراحة الروبوتية؛ ينقل أوامر الجراح إلى أدوات وأذرع دقيقة للمساعدة في الإجراءات الجراحية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Infusion stand",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "EksoGT",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "i-LIMB",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Da Vinci",
+        "meaning": ""
+      }
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 112,
+    "number": 12,
+    "type": "mcq",
+    "english": "Which system is associated with gait rehabilitation?",
+    "arabic": "أي نظام يرتبط بإعادة تأهيل المشي؟",
+    "explanation": "الإجابة: C) EksoGT. EksoGT هيكل خارجي روبوتي مخصص لدعم المشي والتدريب الحركي ضمن برامج إعادة التأهيل.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Voltage follower",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Da Vinci",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "EksoGT",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Relay coil",
+        "meaning": ""
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": 113,
+    "number": 13,
+    "type": "mcq",
+    "english": "Which device is identified as a smart prosthetic hand?",
+    "arabic": "أي جهاز تم تعريفه كيد صناعية ذكية؟",
+    "explanation": "الإجابة: B) i-LIMB. i-LIMB يد صناعية ذكية تحتوي آليات ومحركات وتحكم يسمح بحركات وقبضات متعددة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "MRI",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "i-LIMB",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Da Vinci",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Pilot light",
+        "meaning": ""
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 114,
+    "number": 14,
+    "type": "mcq",
+    "english": "What does motion scaling accomplish in robotic surgery?",
+    "arabic": "ماذا يحقق تدرج الحركة في الجراحة الروبوتية؟",
+    "explanation": "الإجابة: A) Translates large hand movements into smaller precise movements. Motion Scaling يحول حركة كبيرة نسبيًا من يد الجراح إلى حركة أصغر عند أداة الروبوت، ما يزيد الدقة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Translates large hand movements into smaller precise movements",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Increases electrical noise",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Stops feedback",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Removes the camera",
+        "meaning": ""
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 115,
+    "number": 15,
+    "type": "mcq",
+    "english": "What does tremor filtering reduce?",
+    "arabic": "ماذا يقلل ترشيح الرعشة؟",
+    "explanation": "الإجابة: D) Unwanted hand shaking. Tremor Filtering يهدف إلى اكتشاف أو ترشيح المكونات السريعة غير المقصودة في حركة يد الجراح حتى لا تنقلها الأداة الروبوتية، ما يحسن الثبات والدقة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Motor torque",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Blood pressure",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Image resolution",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Unwanted hand shaking",
+        "meaning": ""
+      }
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 116,
+    "number": 16,
+    "type": "mcq",
+    "english": "Which medical application relies on precise electromechanical control for imaging?",
+    "arabic": "أي تطبيق طبي يعتمد على تحكم كهروميكانيكي دقيق لأغراض التصوير؟",
+    "explanation": "الإجابة: C) MRI. جهاز MRI منظومة تصوير طبية متقدمة تحتاج تحكمًا دقيقًا في المغناطيسات وGradient coils وRF والأنظمة المساندة؛ لذلك يرتبط بالتصوير وليس بمنطق الريليه أو الصمامات الهوائية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Relay ladder",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Pilot light",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "MRI",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Pneumatic valve",
+        "meaning": ""
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": 117,
+    "number": 17,
+    "type": "mcq",
+    "english": "What does biocompatibility address?",
+    "arabic": "ما الذي يتناوله مفهوم التوافق الحيوي؟",
+    "explanation": "الإجابة: B) Compatibility with living tissue. التوافق الحيوي يقيّم ما إذا كانت مواد الجهاز التي تلامس الجسم قد تسبب استجابة بيولوجية غير مقبولة، مع مراعاة نوع ومدة التلامس.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Wireless speed",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Compatibility with living tissue",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Relay timing",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Motor voltage",
+        "meaning": ""
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 118,
+    "number": 18,
+    "type": "mcq",
+    "english": "Which is a potential medical mechatronics risk?",
+    "arabic": "أي مما يلي خطر محتمل في الميكاترونكس الطبية؟",
+    "explanation": "الإجابة: A) Cybersecurity threat. الجهاز الطبي المتصل قد يتبادل بيانات حساسة أو يستقبل أوامر عبر شبكة؛ الاختراق أو التلاعب بالاتصال يمكن أن يؤثر في الخصوصية أو حتى في وظيفة الجهاز وسلامة المريض.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Cybersecurity threat",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Office lighting",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Paper size",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Desk height",
+        "meaning": ""
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 119,
+    "number": 19,
+    "type": "mcq",
+    "english": "What is a key responsibility of engineers designing medical systems?",
+    "arabic": "ما مسؤولية أساسية للمهندسين الذين يصممون الأنظمة الطبية؟",
+    "explanation": "الإجابة: D) Protect human life. تصميم الأجهزة الطبية يبدأ من إدارة المخاطر وسلامة المريض؛ على المهندس تقليل احتمالات الضرر ووضع وسائل حماية واختبارها لأن فشل الجهاز قد تكون له عواقب مباشرة على الإنسان.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Remove safety controls",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Maximize noise",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Avoid testing",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Protect human life",
+        "meaning": ""
+      }
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 120,
+    "number": 20,
+    "type": "mcq",
+    "english": "What can make medical mechatronics development difficult?",
+    "arabic": "ما الذي قد يجعل تطوير الميكاترونكس الطبية صعبًا؟",
+    "explanation": "الإجابة: C) High cost and strict regulation. الأجهزة الطبية تحتاج تصميمًا واختبارات وتوثيقًا وإدارة مخاطر وموافقات تنظيمية، وغالبًا تستخدم مكونات عالية الدقة؛ لذلك ترتفع التكلفة ويصبح التطوير أكثر تعقيدًا.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "No safety concerns",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "No precision requirements",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "High cost and strict regulation",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Simple integration only",
+        "meaning": ""
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": 121,
+    "number": 21,
+    "type": "mcq",
+    "english": "How many input terminals does a typical op-amp have?",
+    "arabic": "كم عدد أطراف الإدخال في المضخم التشغيلي النموذجي؟",
+    "explanation": "الإجابة: B) Two. للـOp-Amp مدخلان خاصان بالإشارة: Inverting (−) وNon-inverting (+). أطراف التغذية والخرج موجودة أيضًا لكنها ليست مدخلَي الإشارة المقصودين في السؤال.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "One",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Two",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Three",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Four",
+        "meaning": ""
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 122,
+    "number": 22,
+    "type": "mcq",
+    "english": "Which op-amp terminal is marked minus?",
+    "arabic": "أي طرف في المضخم التشغيلي يحمل علامة ناقص؟",
+    "explanation": "الإجابة: A) Inverting. الطرف الذي يحمل علامة (−) هو Inverting input، وفي التوصيل العاكس يؤدي إلى خرج معكوس القطبية بالنسبة للإشارة الداخلة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Inverting",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Non-inverting",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Output",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Supply",
+        "meaning": ""
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 123,
+    "number": 23,
+    "type": "mcq",
+    "english": "Which op-amp terminal is marked plus?",
+    "arabic": "أي طرف في المضخم التشغيلي يحمل علامة زائد؟",
+    "explanation": "الإجابة: D) Non-inverting. للـOp-Amp مدخلا إشارة: الطرف العاكس (−) والطرف غير العاكس (+). يعتمد الخرج على الفرق بين جهديهما.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Feedback only",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Inverting",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Ground",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Non-inverting",
+        "meaning": ""
+      }
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 124,
+    "number": 24,
+    "type": "mcq",
+    "english": "What is the ideal input resistance of an op-amp?",
+    "arabic": "ما مقاومة الدخل المثالية للمضخم التشغيلي؟",
+    "explanation": "الإجابة: C) Infinite. في الـOp-Amp المثالي تكون مقاومة الدخل لا نهائية تقريبًا، فيصبح تيار المدخل صفرًا في التحليل المثالي ولا يحمّل مصدر الإشارة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "50 ohms",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Zero",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Infinite",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "1 ohm",
+        "meaning": ""
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": 125,
+    "number": 25,
+    "type": "mcq",
+    "english": "What is the ideal output resistance of an op-amp?",
+    "arabic": "ما مقاومة الخرج المثالية للمضخم التشغيلي؟",
+    "explanation": "الإجابة: B) Zero. في النموذج المثالي تكون مقاومة الخرج صفرًا حتى يحافظ المضخم على جهد خرجه دون هبوط داخلي بسبب الحمل.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Infinite",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Zero",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "1000 ohms",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "1 megaohm",
+        "meaning": ""
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 126,
+    "number": 26,
+    "type": "mcq",
+    "english": "What is the ideal input current of an op-amp?",
+    "arabic": "ما تيار الدخل المثالي للمضخم التشغيلي؟",
+    "explanation": "الإجابة: A) Zero. في الـOp-Amp المثالي تكون مقاومة الدخل لا نهائية، ولذلك يكون التيار الداخل إلى طرفَي الإشارة صفرًا في التحليل المثالي.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Zero",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Very high",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "1 A",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "10 A",
+        "meaning": ""
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 127,
+    "number": 27,
+    "type": "mcq",
+    "english": "What is the main purpose of a differential input stage?",
+    "arabic": "ما الغرض الرئيسي من مرحلة الدخل التفاضلية؟",
+    "explanation": "الإجابة: D) Amplify the difference between inputs. المرحلة التفاضلية تقارن V+ وV− وتضخم الفرق بينهما، وهو المبدأ الأساسي لعمل الـOp-Amp، كما تساعد هذه البنية على رفض الإشارة المشتركة على المدخلين.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Switch a motor",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Store charge",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Generate compressed air",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Amplify the difference between inputs",
+        "meaning": ""
+      }
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 128,
+    "number": 28,
+    "type": "mcq",
+    "english": "What does CMRR measure?",
+    "arabic": "ماذا تقيس CMRR؟",
+    "explanation": "الإجابة: C) Common-mode rejection capability. CMRR يقيس قدرة المضخم على رفض الإشارة المشتركة الموجودة على المدخلين مع تضخيم الفرق بينهما؛ كلما ارتفعت القيمة كان الرفض أفضل.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Output power",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Motor speed",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Common-mode rejection capability",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Input capacitance",
+        "meaning": ""
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": 129,
+    "number": 29,
+    "type": "mcq",
+    "english": "Which CMRR value generally indicates better common-mode rejection?",
+    "arabic": "أي قيمة لـCMRR تشير عمومًا إلى رفض أفضل للوضع المشترك؟",
+    "explanation": "الإجابة: B) Higher. CMRR يقيس قدرة المضخم على رفض الإشارة المشتركة الموجودة على المدخلين مع تضخيم الفرق بينهما؛ كلما ارتفعت القيمة كان الرفض أفضل.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Lower",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Higher",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Zero",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Negative only",
+        "meaning": ""
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 130,
+    "number": 30,
+    "type": "mcq",
+    "english": "What is common-mode operation?",
+    "arabic": "ما المقصود بالتشغيل في الوضع المشترك؟",
+    "explanation": "الإجابة: A) Equal signals applied to both inputs. Common-mode يعني وجود إشارة متشابهة على المدخلين معًا. المضخم التفاضلي الجيد يحاول رفض هذا الجزء المشترك.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Equal signals applied to both inputs",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "A signal on only the output",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Opposite supply voltages",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "A disconnected input",
+        "meaning": ""
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 131,
+    "number": 31,
+    "type": "mcq",
+    "english": "What is the ideal differential input voltage under negative feedback?",
+    "arabic": "ما فرق جهد الدخل التفاضلي المثالي تحت التغذية الراجعة السالبة؟",
+    "explanation": "الإجابة: D) Approximately zero. مع كسب مفتوح كبير جدًا وتغذية راجعة سالبة يعمل الـOp-Amp خطيًا بحيث V+ ≈ V−، وهي قاعدة الـVirtual Short.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Always negative",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Infinite",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "10 V",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Approximately zero",
+        "meaning": ""
+      }
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 132,
+    "number": 32,
+    "type": "mcq",
+    "english": "What is open-loop gain?",
+    "arabic": "ما المقصود بكسب الحلقة المفتوحة؟",
+    "explanation": "الإجابة: C) Gain without feedback. Open-loop gain هو كسب الـOp-Amp من دون شبكة Feedback خارجية، ويكون عادةً كبيرًا جدًا، لذلك تضبط التغذية الراجعة السالبة الكسب العملي.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Gain of a relay",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Gain with a buffer",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Gain without feedback",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Gain of a sensor only",
+        "meaning": ""
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": 133,
+    "number": 33,
+    "type": "mcq",
+    "english": "Which feedback type is commonly used to control op-amp gain?",
+    "arabic": "أي نوع من التغذية الراجعة يستخدم عادةً للتحكم في كسب المضخم التشغيلي؟",
+    "explanation": "الإجابة: B) Negative feedback. التغذية الراجعة السالبة تعيد جزءًا من الخرج بطريقة تقلل الخطأ بين المدخلين وتسمح بتحديد كسب مستقر بالمكونات الخارجية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Random feedback",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Negative feedback",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Mechanical feedback only",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "No feedback",
+        "meaning": ""
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 134,
+    "number": 34,
+    "type": "mcq",
+    "english": "What is the gain expression of an ideal inverting amplifier?",
+    "arabic": "ما معادلة كسب المضخم العاكس المثالي؟",
+    "explanation": "الإجابة: A) -Rf/Rin. في المضخم العاكس يكون الكسب المثالي Av = −Rf/Rin؛ السالب يعني انقلاب القطبية أو طور 180°.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "-Rf/Rin",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "1 + Rf/Rin",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Rf + Rin",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Rin/Rf",
+        "meaning": ""
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 135,
+    "number": 35,
+    "type": "mcq",
+    "english": "What is the gain expression of an ideal non-inverting amplifier?",
+    "arabic": "ما معادلة كسب المضخم غير العاكس المثالي؟",
+    "explanation": "الإجابة: D) 1 + Rf/Rin. للـOp-Amp مدخلا إشارة: الطرف العاكس (−) والطرف غير العاكس (+). يعتمد الخرج على الفرق بين جهديهما.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Rf - Rin",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "-Rf/Rin",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Rin/Rf",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "1 + Rf/Rin",
+        "meaning": ""
+      }
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 136,
+    "number": 36,
+    "type": "mcq",
+    "english": "If Rf = 30 kΩ and Rin = 10 kΩ in an inverting amplifier, what is the gain?",
+    "arabic": "إذا كانت Rf = 30 kΩ وRin = 10 kΩ في مضخم عاكس، فما قيمة الكسب؟",
+    "explanation": "الإجابة: C) -3. نستخدم Av = −Rf/Rin، إذن Av = −30/10 = −3. مقدار الكسب 3، والإشارة السالبة تعني انقلاب القطبية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "0.33",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "3",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "-3",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "4",
+        "meaning": ""
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": 137,
+    "number": 37,
+    "type": "mcq",
+    "english": "If Rf = 20 kΩ and Rin = 10 kΩ in a non-inverting amplifier, what is the gain?",
+    "arabic": "إذا كانت Rf = 20 kΩ وRin = 10 kΩ في مضخم غير عاكس، فما قيمة الكسب؟",
+    "explanation": "الإجابة: B) 3. في الـNon-inverting amplifier يكون Av = 1 + Rf/Rin، إذن 1 + 20/10 = 3.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "2",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "3",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "-2",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "1",
+        "meaning": ""
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 138,
+    "number": 38,
+    "type": "mcq",
+    "english": "What phase relationship exists in an ideal inverting amplifier?",
+    "arabic": "ما علاقة الطور في المضخم العاكس المثالي؟",
+    "explanation": "الإجابة: A) 180° reversal. في المضخم العاكس يكون الكسب المثالي Av = −Rf/Rin؛ السالب يعني انقلاب القطبية أو طور 180°.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "180° reversal",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "0°",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "90°",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "45°",
+        "meaning": ""
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 139,
+    "number": 39,
+    "type": "mcq",
+    "english": "Which circuit has unity voltage gain?",
+    "arabic": "أي دائرة لها كسب جهد يساوي الواحد؟",
+    "explanation": "الإجابة: D) Voltage follower. Voltage Follower كسبه يقارب 1، لكنه مفيد كـBuffer بسبب مقاومة دخل عالية ومقاومة خرج منخفضة، فيقلل Loading بين المراحل.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Differentiator",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Summing amplifier",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Integrator",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Voltage follower",
+        "meaning": ""
+      }
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 140,
+    "number": 40,
+    "type": "mcq",
+    "english": "What is the main purpose of a voltage follower?",
+    "arabic": "ما الغرض الرئيسي من متابع الجهد؟",
+    "explanation": "الإجابة: C) Buffering and isolation. Voltage Follower كسبه يقارب 1، لكنه مفيد كـBuffer بسبب مقاومة دخل عالية ومقاومة خرج منخفضة، فيقلل Loading بين المراحل.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Motor protection",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Integration",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Buffering and isolation",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Signal subtraction",
+        "meaning": ""
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": 141,
+    "number": 41,
+    "type": "mcq",
+    "english": "Which amplifier combines several input voltages?",
+    "arabic": "أي مضخم يجمع عدة جهود دخل؟",
+    "explanation": "الإجابة: B) Summing amplifier. Summing Amplifier يجمع مساهمات عدة إشارات دخل عبر مقاومات ويعطي خرجًا يمثل مجموعها الموزون.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Voltage follower",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Summing amplifier",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Differentiator",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Power relay",
+        "meaning": ""
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 142,
+    "number": 42,
+    "type": "mcq",
+    "english": "Which amplifier is also called a subtractor?",
+    "arabic": "أي مضخم يسمى أيضًا Subtractor؟",
+    "explanation": "الإجابة: A) Difference amplifier. Difference Amplifier أو Subtractor يضخم الفرق بين إشارتين، ويمكنه رفض الإشارة المشتركة عند اختيار نسب المقاومات بصورة صحيحة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Difference amplifier",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Summing amplifier",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Integrator",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Buffer",
+        "meaning": ""
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 143,
+    "number": 43,
+    "type": "mcq",
+    "english": "What mathematical operation does an integrator perform?",
+    "arabic": "ما العملية الرياضية التي ينفذها المكامل؟",
+    "explanation": "الإجابة: D) Integration. الـIntegrator يجعل الخرج متناسبًا مع التكامل الزمني للدخل؛ المكثف في مسار الـFeedback يشحن ويفرغ، لذلك الدخل الثابت ينتج Ramp والموجة المربعة قد تنتج موجة مثلثية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Multiplication only",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Differentiation",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Subtraction only",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Integration",
+        "meaning": ""
+      }
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 144,
+    "number": 44,
+    "type": "mcq",
+    "english": "Which component is used in the feedback path of an ideal integrator?",
+    "arabic": "أي مكون يستخدم في مسار التغذية الراجعة للمكامل المثالي؟",
+    "explanation": "الإجابة: C) Capacitor. الـIntegrator يجعل الخرج متناسبًا مع التكامل الزمني للدخل؛ المكثف في مسار الـFeedback يشحن ويفرغ، لذلك الدخل الثابت ينتج Ramp والموجة المربعة قد تنتج موجة مثلثية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Inductor",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Relay",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Capacitor",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Diode",
+        "meaning": ""
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": 145,
+    "number": 45,
+    "type": "mcq",
+    "english": "What output can result when a constant input is applied to an inverting integrator?",
+    "arabic": "ما الخرج الذي قد ينتج عند تطبيق دخل ثابت على مكامل عاكس؟",
+    "explanation": "الإجابة: B) A ramp. الـIntegrator يجعل الخرج متناسبًا مع التكامل الزمني للدخل؛ المكثف في مسار الـFeedback يشحن ويفرغ، لذلك الدخل الثابت ينتج Ramp والموجة المربعة قد تنتج موجة مثلثية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "A constant output only",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "A ramp",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "A sine wave",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "No output",
+        "meaning": ""
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 146,
+    "number": 46,
+    "type": "mcq",
+    "english": "What does an integrator commonly produce from a square wave?",
+    "arabic": "ماذا ينتج المكامل عادةً من موجة مربعة؟",
+    "explanation": "الإجابة: A) Triangle wave. الـIntegrator يجعل الخرج متناسبًا مع التكامل الزمني للدخل؛ المكثف في مسار الـFeedback يشحن ويفرغ، لذلك الدخل الثابت ينتج Ramp والموجة المربعة قد تنتج موجة مثلثية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Triangle wave",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "DC only",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Sine wave",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Random noise",
+        "meaning": ""
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 147,
+    "number": 47,
+    "type": "mcq",
+    "english": "Why is a resistor added in parallel with the feedback capacitor of a practical integrator?",
+    "arabic": "لماذا تضاف مقاومة على التوازي مع مكثف التغذية الراجعة في المكامل العملي؟",
+    "explanation": "الإجابة: D) To reduce saturation from offsets and bias currents. الـIntegrator يجعل الخرج متناسبًا مع التكامل الزمني للدخل؛ المكثف في مسار الـFeedback يشحن ويفرغ، لذلك الدخل الثابت ينتج Ramp والموجة المربعة قد تنتج موجة مثلثية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "To increase noise",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "To remove all feedback",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "To create mechanical motion",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "To reduce saturation from offsets and bias currents",
+        "meaning": ""
+      }
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 148,
+    "number": 48,
+    "type": "mcq",
+    "english": "What mathematical operation does a differentiator perform?",
+    "arabic": "ما العملية الرياضية التي ينفذها المشتق؟",
+    "explanation": "الإجابة: C) Differentiation. الـDifferentiator يجعل الخرج متناسبًا مع معدل تغير الدخل dVin/dt. لأنه يزيد استجابته للتغيرات السريعة فقد يضخم الضوضاء عالية التردد، لذلك تضاف مقاومات لتحديد الكسب.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Addition",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Integration",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Differentiation",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Division",
+        "meaning": ""
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": 149,
+    "number": 49,
+    "type": "mcq",
+    "english": "Which component is the input element of a basic differentiator?",
+    "arabic": "أي مكون يمثل عنصر الدخل في المشتق الأساسي؟",
+    "explanation": "الإجابة: B) Capacitor. الـDifferentiator يجعل الخرج متناسبًا مع معدل تغير الدخل dVin/dt. لأنه يزيد استجابته للتغيرات السريعة فقد يضخم الضوضاء عالية التردد، لذلك تضاف مقاومات لتحديد الكسب.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Inductor",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Capacitor",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Relay",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Motor",
+        "meaning": ""
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 150,
+    "number": 50,
+    "type": "mcq",
+    "english": "Why can a differentiator be noisy?",
+    "arabic": "لماذا يمكن أن يكون المشتق كثير الضوضاء؟",
+    "explanation": "الإجابة: A) It has high gain at high frequencies. الـDifferentiator يجعل الخرج متناسبًا مع معدل تغير الدخل dVin/dt. لأنه يزيد استجابته للتغيرات السريعة فقد يضخم الضوضاء عالية التردد، لذلك تضاف مقاومات لتحديد الكسب.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "It has high gain at high frequencies",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "It blocks all high frequencies",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "It has no input",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "It uses no capacitor",
+        "meaning": ""
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 151,
+    "number": 51,
+    "type": "mcq",
+    "english": "What is one way to reduce high-frequency gain in a practical differentiator?",
+    "arabic": "ما إحدى طرق تقليل الكسب عالي التردد في مشتق عملي؟",
+    "explanation": "الإجابة: D) Add a resistor in series with the input capacitor. الـDifferentiator يجعل الخرج متناسبًا مع معدل تغير الدخل dVin/dt. لأنه يزيد استجابته للتغيرات السريعة فقد يضخم الضوضاء عالية التردد، لذلك تضاف مقاومات لتحديد الكسب.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Remove feedback",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Remove the capacitor",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Short the supply",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Add a resistor in series with the input capacitor",
+        "meaning": ""
+      }
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 152,
+    "number": 52,
+    "type": "mcq",
+    "english": "What is the output of an ideal differentiator for a constant DC input?",
+    "arabic": "ما خرج المشتق المثالي لدخل تيار مستمر ثابت؟",
+    "explanation": "الإجابة: C) Zero. مشتقة قيمة DC ثابتة تساوي صفرًا بعد انتهاء أي transient، لذلك خرج الـIdeal Differentiator يساوي صفرًا.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "A sine wave",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "A ramp",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Zero",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "A triangle wave",
+        "meaning": ""
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": 153,
+    "number": 53,
+    "type": "mcq",
+    "english": "If the slope of an input ramp increases, what happens to the differentiator output magnitude?",
+    "arabic": "إذا زاد ميل دخل على شكل Ramp، ماذا يحدث لمقدار خرج المشتق؟",
+    "explanation": "الإجابة: B) It increases. خرج الـDifferentiator يتناسب مع dVin/dt، لذلك عندما يزيد ميل الـRamp يزداد مقدار الخرج.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "It decreases to zero",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "It increases",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "It remains unrelated",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "It becomes DC",
+        "meaning": ""
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 154,
+    "number": 54,
+    "type": "mcq",
+    "english": "Which stage of an op-amp is associated with high current output capability?",
+    "arabic": "أي مرحلة في المضخم التشغيلي ترتبط بقدرة خرج تيار عالية؟",
+    "explanation": "الإجابة: A) Push-pull stage. مرحلة Push-pull تستطيع دفع وسحب التيار إلى الحمل، فتساعد على توفير مقاومة خرج منخفضة وقدرة قيادة أعلى.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Push-pull stage",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Input resistor",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Sensor stage",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Power rail",
+        "meaning": ""
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 155,
+    "number": 55,
+    "type": "mcq",
+    "english": "What does a voltage amplifier stage mainly provide?",
+    "arabic": "ماذا توفر مرحلة مضخم الجهد أساسًا؟",
+    "explanation": "الإجابة: D) Additional voltage gain. مرحلة Voltage Amplifier Stage داخل الـOp-Amp توفر الجزء الأكبر من كسب الجهد قبل أن تصل الإشارة إلى مرحلة الخرج التي تركز أكثر على قيادة الحمل.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Relay protection",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Mechanical force",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Wireless communication",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Additional voltage gain",
+        "meaning": ""
+      }
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 156,
+    "number": 56,
+    "type": "mcq",
+    "english": "What is a typical practical op-amp input offset voltage according to the source?",
+    "arabic": "ما جهد إزاحة الدخل النموذجي للمضخم التشغيلي العملي وفقًا للمصدر؟",
+    "explanation": "الإجابة: C) About 2 mV or less. الـOp-Amp العملي يمتلك Input Offset Voltage صغيرة وليست صفرًا؛ المصدر التعليمي للسؤال يذكر قيمة نموذجية نحو 2 mV أو أقل.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "100 V",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "10 V",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "About 2 mV or less",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "50 V",
+        "meaning": ""
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": 157,
+    "number": 57,
+    "type": "mcq",
+    "english": "What is a virtual ground?",
+    "arabic": "ما المقصود بالأرضي الافتراضي Virtual Ground؟",
+    "explanation": "الإجابة: B) A point near zero volts without a physical ground-current path. Virtual Ground نقطة جهدها قريب من 0 V بسبب الـNegative Feedback لكنها ليست موصولة فعليًا بالأرضي، ولذلك لا تمثل مسار Ground current حقيقيًا.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "A battery terminal",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "A point near zero volts without a physical ground-current path",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "A motor frame",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "A power rail",
+        "meaning": ""
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 158,
+    "number": 58,
+    "type": "mcq",
+    "english": "Which op-amp application can be used in instrumentation circuits?",
+    "arabic": "أي تطبيق للمضخم التشغيلي يمكن استخدامه في دوائر القياس Instrumentation؟",
+    "explanation": "الإجابة: A) Signal amplification and conditioning. دوائر القياس تحتاج تكبير إشارات حساسات صغيرة وتهيئتها قبل ADC أو المعالجة، مثل ضبط الكسب أو العزل أو الترشيح؛ وهذه من أشهر استخدامات الـOp-Amp في Instrumentation.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Signal amplification and conditioning",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Mechanical welding",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Fluid storage",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Gear cutting",
+        "meaning": ""
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 159,
+    "number": 59,
+    "type": "mcq",
+    "english": "Which term describes the maximum rate of change of an op-amp output voltage?",
+    "arabic": "أي مصطلح يصف أقصى معدل تغير لجهد خرج المضخم التشغيلي؟",
+    "explanation": "الإجابة: D) Slew rate. Slew Rate هو أقصى سرعة تغير لجهد خرج الـOp-Amp، ويعبر عنه غالبًا بوحدة V/µs.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Open-loop current",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "CMRR",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Input resistance",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Slew rate",
+        "meaning": ""
+      }
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 160,
+    "number": 60,
+    "type": "mcq",
+    "english": "What is the main purpose of automation?",
+    "arabic": "ما الغرض الرئيسي من الأتمتة؟",
+    "explanation": "الإجابة: C) Improve quality, accuracy, and precision while reducing manual effort. الأتمتة تقلل التدخل اليدوي المستمر باستخدام حساسات ومنطق تحكم ومشغلات، وقد تحسن السرعة والدقة والتكرارية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Slow production",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Increase human error",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Improve quality, accuracy, and precision while reducing manual effort",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Increase unnecessary labor",
+        "meaning": ""
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": 161,
+    "number": 61,
+    "type": "mcq",
+    "english": "Which is NOT a typical means of automation listed in the source?",
+    "arabic": "أي مما يلي ليس وسيلة نموذجية للأتمتة مذكورة في المصدر؟",
+    "explanation": "الإجابة: B) Manual. Mechanical وHydraulic وElectrical وسائل لتنفيذ الأتمتة، أما Manual فيعني تدخل الإنسان مباشرة وليس وسيلة أتمتة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Mechanical",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Manual",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Hydraulic",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Electrical",
+        "meaning": ""
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 162,
+    "number": 62,
+    "type": "mcq",
+    "english": "What does an electromagnetic relay use to move its contacts?",
+    "arabic": "ماذا يستخدم الريليه الكهرومغناطيسي لتحريك نقاط التلامس؟",
+    "explanation": "الإجابة: A) An electromagnet. الـRelay الكهروميكانيكي يحتوي Coil تولد مجالًا مغناطيسيًا وArmature متحركًا يغيّر حالة الـContacts للتحكم في دائرة أخرى.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "An electromagnet",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "A capacitor only",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "A hydraulic pump",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "A sensor",
+        "meaning": ""
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 163,
+    "number": 63,
+    "type": "mcq",
+    "english": "Which relay component creates the magnetic field?",
+    "arabic": "أي جزء في الريليه ينشئ المجال المغناطيسي؟",
+    "explanation": "الإجابة: D) Coil. الـRelay الكهروميكانيكي يحتوي Coil تولد مجالًا مغناطيسيًا وArmature متحركًا يغيّر حالة الـContacts للتحكم في دائرة أخرى.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Spring only",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Armature",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Contact",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Coil",
+        "meaning": ""
+      }
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 164,
+    "number": 64,
+    "type": "mcq",
+    "english": "What is the armature of a relay?",
+    "arabic": "ما هو الـArmature في الريليه؟",
+    "explanation": "الإجابة: C) The moving part that operates contacts. الـRelay الكهروميكانيكي يحتوي Coil تولد مجالًا مغناطيسيًا وArmature متحركًا يغيّر حالة الـContacts للتحكم في دائرة أخرى.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "The fixed wire",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "The power supply",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "The moving part that operates contacts",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "The insulation",
+        "meaning": ""
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": 165,
+    "number": 65,
+    "type": "mcq",
+    "english": "What does NO mean in relay logic?",
+    "arabic": "ماذا تعني NO في منطق الريليه؟",
+    "explanation": "الإجابة: B) Normally Open. الـRelay الكهروميكانيكي يحتوي Coil تولد مجالًا مغناطيسيًا وArmature متحركًا يغيّر حالة الـContacts للتحكم في دائرة أخرى.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Normally Operational",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Normally Open",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Negative Output",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "No Operation",
+        "meaning": ""
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 166,
+    "number": 66,
+    "type": "mcq",
+    "english": "What does NC mean in relay logic?",
+    "arabic": "ماذا تعني NC في منطق الريليه؟",
+    "explanation": "الإجابة: A) Normally Closed. الـRelay الكهروميكانيكي يحتوي Coil تولد مجالًا مغناطيسيًا وArmature متحركًا يغيّر حالة الـContacts للتحكم في دائرة أخرى.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Normally Closed",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Normally Current",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Negative Contact",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "New Circuit",
+        "meaning": ""
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 167,
+    "number": 67,
+    "type": "mcq",
+    "english": "What happens to an NO contact when its coil is energized?",
+    "arabic": "ماذا يحدث لنقطة تلامس NO عند تغذية الملف؟",
+    "explanation": "الإجابة: D) It closes. الـCoil تولد المجال المغناطيسي في الريليه عند مرور التيار.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "It disappears",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "It opens further",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "It becomes a resistor",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "It closes",
+        "meaning": ""
+      }
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 168,
+    "number": 68,
+    "type": "mcq",
+    "english": "What happens to an NC contact when its coil is energized?",
+    "arabic": "ماذا يحدث لنقطة تلامس NC عند تغذية الملف؟",
+    "explanation": "الإجابة: C) It opens. الـCoil تولد المجال المغناطيسي في الريليه عند مرور التيار.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "It becomes a motor",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "It closes",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "It opens",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "It stores charge",
+        "meaning": ""
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": 169,
+    "number": 69,
+    "type": "mcq",
+    "english": "What is another name for relay logic diagrams?",
+    "arabic": "ما الاسم الآخر لمخططات منطق الريليه؟",
+    "explanation": "الإجابة: B) Ladder diagrams. الـRelay الكهروميكانيكي يحتوي Coil تولد مجالًا مغناطيسيًا وArmature متحركًا يغيّر حالة الـContacts للتحكم في دائرة أخرى.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Flowcharts",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Ladder diagrams",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Block diagrams",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Waveform charts",
+        "meaning": ""
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 170,
+    "number": 70,
+    "type": "mcq",
+    "english": "What do vertical ladder lines represent?",
+    "arabic": "ماذا تمثل خطوط السلم الرأسية؟",
+    "explanation": "الإجابة: A) Power rails. Ladder Diagram يُقرأ عادةً من اليسار إلى اليمين بين Power Rails رأسيين، والخطوط الأفقية تسمى Rungs؛ الشروط توضع غالبًا يسارًا والخرج يمينًا.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Power rails",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Rungs",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Sensors",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Outputs",
+        "meaning": ""
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 171,
+    "number": 71,
+    "type": "mcq",
+    "english": "What are horizontal ladder lines called?",
+    "arabic": "ماذا تسمى خطوط السلم الأفقية؟",
+    "explanation": "الإجابة: D) Rungs. Ladder Diagram يُقرأ عادةً من اليسار إلى اليمين بين Power Rails رأسيين، والخطوط الأفقية تسمى Rungs؛ الشروط توضع غالبًا يسارًا والخرج يمينًا.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Terminals",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Rails",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Columns",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Rungs",
+        "meaning": ""
+      }
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 172,
+    "number": 72,
+    "type": "mcq",
+    "english": "Where are input devices normally placed in a ladder rung?",
+    "arabic": "أين توضع أجهزة الإدخال عادةً في Rung السلم؟",
+    "explanation": "الإجابة: C) Toward the left. Ladder Diagram يُقرأ عادةً من اليسار إلى اليمين بين Power Rails رأسيين، والخطوط الأفقية تسمى Rungs؛ الشروط توضع غالبًا يسارًا والخرج يمينًا.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Only above the rung",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Toward the right",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Toward the left",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Outside the diagram",
+        "meaning": ""
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": 173,
+    "number": 73,
+    "type": "mcq",
+    "english": "Where are output devices normally placed?",
+    "arabic": "أين توضع أجهزة الإخراج عادةً؟",
+    "explanation": "الإجابة: B) Toward the right. في Ladder Logic توضع شروط الإدخال عادةً ناحية اليسار، بينما يوضع عنصر الخرج مثل Coil أو Pilot Light في نهاية الـRung ناحية اليمين.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Toward the left",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Toward the right",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Only below the rung",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "On the power supply",
+        "meaning": ""
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 174,
+    "number": 74,
+    "type": "mcq",
+    "english": "What direction is conventional ladder logic flow represented?",
+    "arabic": "في أي اتجاه يمثل تدفق منطق السلم التقليدي؟",
+    "explanation": "الإجابة: A) Left to right. Ladder Diagram يُقرأ عادةً من اليسار إلى اليمين بين Power Rails رأسيين، والخطوط الأفقية تسمى Rungs؛ الشروط توضع غالبًا يسارًا والخرج يمينًا.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Left to right",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Right to left",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Bottom to top",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Random",
+        "meaning": ""
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 175,
+    "number": 75,
+    "type": "mcq",
+    "english": "What is the purpose of rung numbers?",
+    "arabic": "ما الغرض من أرقام الـRungs؟",
+    "explanation": "الإجابة: D) Reference individual control lines. Rung numbers لا تتحكم في الجهد أو السرعة؛ وظيفتها إعطاء كل سطر منطقي مرجعًا واضحًا لتسهيل القراءة والصيانة وتتبع الأعطال.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Identify wire color",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Measure voltage",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Set motor speed",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Reference individual control lines",
+        "meaning": ""
+      }
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 176,
+    "number": 76,
+    "type": "mcq",
+    "english": "Which device is normally an input?",
+    "arabic": "أي جهاز يكون عادةً جهاز إدخال؟",
+    "explanation": "الإجابة: C) Pushbutton. الـPushbutton عنصر Input يعطي أمرًا يدويًا مثل Start أو Stop إلى دائرة التحكم.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Motor coil",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Pilot light",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Pushbutton",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Indicator lamp",
+        "meaning": ""
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": 177,
+    "number": 77,
+    "type": "mcq",
+    "english": "Which device can detect the end of a mechanical stroke?",
+    "arabic": "أي جهاز يمكنه اكتشاف نهاية مشوار ميكانيكي؟",
+    "explanation": "الإجابة: B) Limit switch. Limit Switch يكتشف وصول جزء ميكانيكي إلى موضع أو نهاية مشوار ويعطي إشارة للدائرة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Pilot light",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Limit switch",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Motor starter only",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Resistor",
+        "meaning": ""
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 178,
+    "number": 78,
+    "type": "mcq",
+    "english": "What is the purpose of a pilot light?",
+    "arabic": "ما الغرض من المصباح الإشاري Pilot Light؟",
+    "explanation": "الإجابة: A) Indicate system status. Pilot Light عنصر Output بصري يوضح حالة مثل RUN أو FAULT أو وجود التغذية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Indicate system status",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Detect temperature",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Create pressure",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Amplify voltage",
+        "meaning": ""
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 179,
+    "number": 79,
+    "type": "mcq",
+    "english": "What does an overload contact help protect?",
+    "arabic": "ماذا تساعد نقطة تلامس الحمل الزائد على حمايته؟",
+    "explanation": "الإجابة: D) Motor. Overload protection تفصل دائرة التحكم عند استمرار تيار زائد لحماية المحرك من التسخين والضرر.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Ladder rung number",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Pilot light",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Pushbutton label",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Motor",
+        "meaning": ""
+      }
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 180,
+    "number": 80,
+    "type": "mcq",
+    "english": "What is the purpose of a jog button?",
+    "arabic": "ما الغرض من زر Jog؟",
+    "explanation": "الإجابة: C) Operate a motor temporarily while pressed. Jog Control يشغل المحرك مؤقتًا فقط أثناء استمرار الأمر، ويستخدم للتحريك التدريجي أثناء الضبط أو التموضع.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Measure current",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Latch the motor permanently",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Operate a motor temporarily while pressed",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Reverse all circuits",
+        "meaning": ""
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": 181,
+    "number": 81,
+    "type": "mcq",
+    "english": "What is the purpose of a seal-in circuit?",
+    "arabic": "ما الغرض من دائرة Seal-in؟",
+    "explanation": "الإجابة: B) Keep a motor energized after releasing the start button. Seal-in أو Holding circuit يستخدم Contact مساعدًا بالتوازي مع زر Start للحفاظ على تغذية الـCoil بعد ترك الزر، إلى أن يفتح Stop أو حماية أخرى.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Prevent all starting",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Keep a motor energized after releasing the start button",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Measure voltage",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Increase motor resistance",
+        "meaning": ""
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 182,
+    "number": 82,
+    "type": "mcq",
+    "english": "What does interlocking accomplish?",
+    "arabic": "ماذا يحقق Interlocking؟",
+    "explanation": "الإجابة: A) Prevents conflicting operations from being active together. Interlocking يمنع وظيفتين متعارضتين مثل Forward وReverse من العمل في الوقت نفسه، فيحمي الدائرة والمعدة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Prevents conflicting operations from being active together",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Increases simultaneous conflicting actions",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Removes overload protection",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Disables feedback",
+        "meaning": ""
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 183,
+    "number": 83,
+    "type": "mcq",
+    "english": "Which control arrangement can allow motor control from several locations?",
+    "arabic": "أي ترتيب تحكم يمكن أن يسمح بالتحكم في محرك من عدة مواقع؟",
+    "explanation": "الإجابة: D) Start-stop multi-location circuit. Start-stop multi-location circuit يرتب أزرار التحكم بحيث يمكن تشغيل وإيقاف نفس الحمل من أكثر من محطة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Integrator",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Single fixed indicator",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Voltage follower",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Start-stop multi-location circuit",
+        "meaning": ""
+      }
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 184,
+    "number": 84,
+    "type": "mcq",
+    "english": "What distinguishes solid-state control from relay logic?",
+    "arabic": "ما الذي يميز التحكم بالحالة الصلبة عن منطق الريليه؟",
+    "explanation": "الإجابة: C) Use of semiconductor devices. Solid-state control يعتمد على أشباه الموصلات بدل الملامسات الميكانيكية، ولذلك يمكن أن يحقق تبديلًا أسرع وعمرًا أطول وتآكلًا أقل.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Absence of control signals",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Use of mechanical contacts only",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Use of semiconductor devices",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Use of hydraulic fluid",
+        "meaning": ""
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": 185,
+    "number": 85,
+    "type": "mcq",
+    "english": "Which is an advantage of solid-state control?",
+    "arabic": "ما إحدى مزايا التحكم بالحالة الصلبة؟",
+    "explanation": "الإجابة: B) Fast switching and long service life. Solid-state control يعتمد على أشباه الموصلات بدل الملامسات الميكانيكية، ولذلك يمكن أن يحقق تبديلًا أسرع وعمرًا أطول وتآكلًا أقل.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "More mechanical wear",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Fast switching and long service life",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Slower operation",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "More contact bounce",
+        "meaning": ""
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 186,
+    "number": 86,
+    "type": "mcq",
+    "english": "What does software validation seek to establish?",
+    "arabic": "ما الذي يسعى التحقق من البرمجيات Software Validation إلى إثباته؟",
+    "explanation": "الإجابة: A) That software performs as intended and safely. Software Validation تهدف لإثبات أن البرنامج يحقق الاستخدام المقصود ويعمل بأمان عبر اختبار المتطلبات والحالات الحدية والأخطاء.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "That software performs as intended and safely",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "That the screen has attractive colors",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "That development is cheapest",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "That no testing is needed",
+        "meaning": ""
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 187,
+    "number": 87,
+    "type": "mcq",
+    "english": "What is the purpose of electrical safety testing?",
+    "arabic": "ما الغرض من اختبار السلامة الكهربائية؟",
+    "explanation": "الإجابة: D) Check for electrical hazards. اختبارات السلامة الكهربائية تبحث عن مخاطر مثل تيارات التسريب والعزل غير الكافي والصدمة الكهربائية والتأريض غير السليم.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Reduce sensor sensitivity",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Increase motor speed",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Change software colors",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Check for electrical hazards",
+        "meaning": ""
+      }
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 188,
+    "number": 88,
+    "type": "mcq",
+    "english": "What does data recording and traceability support?",
+    "arabic": "ماذا يدعم تسجيل البيانات وإمكانية التتبع؟",
+    "explanation": "الإجابة: C) Tracking and analysis of patient and device information. تسجيل البيانات يدعم Traceability لأنه يوفر سجلًا زمنيًا لأداء الجهاز وبيانات المريض، ما يساعد في المتابعة وتحليل الأعطال.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Lower precision",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Removal of records",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Tracking and analysis of patient and device information",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Less accountability",
+        "meaning": ""
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": 189,
+    "number": 89,
+    "type": "mcq",
+    "english": "Which device may detect a blockage in a medical fluid-delivery system?",
+    "arabic": "أي جهاز قد يكتشف انسدادًا في نظام طبي لتوصيل السوائل؟",
+    "explanation": "الإجابة: B) Infusion pump. Infusion Pump يمكن أن تراقب ضغط الخط أو مؤشرات التدفق لاكتشاف Occlusion/Blockage وإطلاق إنذار.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Pilot light",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Infusion pump",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Relay armature",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Voltage follower",
+        "meaning": ""
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 190,
+    "number": 90,
+    "type": "mcq",
+    "english": "Which consequence could result from robotic misalignment?",
+    "arabic": "أي نتيجة قد تنتج عن سوء محاذاة روبوتية؟",
+    "explanation": "الإجابة: A) Injury risk. Robotic misalignment يعني أن موضع الأداة لا يطابق الموضع المقصود، وهذا قد يسبب حركة في مكان خاطئ وبالتالي Injury risk.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Injury risk",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Guaranteed recovery",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Correct dosage",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Lower regulatory burden",
+        "meaning": ""
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 191,
+    "number": 91,
+    "type": "mcq",
+    "english": "What can an incorrect sensor reading in a smart prosthesis cause?",
+    "arabic": "ماذا قد تسبب قراءة مستشعر غير صحيحة في طرف صناعي ذكي؟",
+    "explanation": "الإجابة: D) Unexpected movement. الطرف الصناعي الذكي يعتمد على Sensors لتقدير الحركة أو نية المستخدم؛ قراءة خاطئة قد تجعل المتحكم يصدر أمرًا غير مناسب وينتج Unexpected movement.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Improved tissue compatibility",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Better calibration automatically",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "No electrical effect",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Unexpected movement",
+        "meaning": ""
+      }
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 192,
+    "number": 92,
+    "type": "mcq",
+    "english": "What is the primary healthcare focus of mechatronics?",
+    "arabic": "ما التركيز الأساسي للميكاترونكس في الرعاية الصحية؟",
+    "explanation": "الإجابة: C) Smart, precise, automated medical technologies. هدف Healthcare Mechatronics هو دمج الاستشعار والتحكم والحركة والحوسبة لتطوير تقنيات طبية أكثر ذكاءً ودقة وأتمتة، لا أعمال المحاسبة أو الإنشاءات.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Medical education only",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Hospital accounting only",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Smart, precise, automated medical technologies",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Building construction",
+        "meaning": ""
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": 193,
+    "number": 93,
+    "type": "mcq",
+    "english": "Why are high-precision systems important in modern healthcare?",
+    "arabic": "لماذا تعتبر الأنظمة عالية الدقة مهمة في الرعاية الصحية الحديثة؟",
+    "explanation": "الإجابة: B) They support accurate procedures and monitoring. في الرعاية الصحية قد يؤدي خطأ صغير في موضع أداة أو قياس أو جرعة إلى أثر مهم، لذلك تساعد الأنظمة عالية الدقة على إجراءات ومراقبة أكثر موثوقية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "They eliminate the need for safety",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "They support accurate procedures and monitoring",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "They increase manual errors",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "They prevent all automation",
+        "meaning": ""
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 194,
+    "number": 94,
+    "type": "mcq",
+    "english": "Which system is best described as adaptive and feedback-controlled?",
+    "arabic": "أي نظام يوصف بأفضل شكل بأنه تكيفي ويتم التحكم فيه بالتغذية الراجعة؟",
+    "explanation": "الإجابة: A) Mechatronic system. Feedback يعيد قياس الخرج إلى المتحكم، فيتيح تقليل الفرق بين المطلوب والفعلي وتحسين الدقة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Mechatronic system",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Traditional purely mechanical device",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Paper filing system",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Manual switch only",
+        "meaning": ""
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 195,
+    "number": 95,
+    "type": "mcq",
+    "english": "Which feature helps a medical device respond safely to a critical failure?",
+    "arabic": "أي خاصية تساعد جهازًا طبيًا على الاستجابة بأمان لفشل حرج؟",
+    "explanation": "الإجابة: D) Automatic shutdown. Automatic shutdown مثال على Fail-safe action: عند اكتشاف فشل حرج يوقف الجهاز وظيفة قد تصبح خطرة بدل الاستمرار دون سيطرة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Ignoring sensors",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Removing alarms",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Increasing flow",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Automatic shutdown",
+        "meaning": ""
+      }
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 196,
+    "number": 96,
+    "type": "mcq",
+    "english": "Which of the following is a critical-system reliability strategy?",
+    "arabic": "أي مما يلي استراتيجية لرفع موثوقية نظام حرج؟",
+    "explanation": "الإجابة: C) Redundancy. Redundancy تعني توفير مسار أو مكوّن بديل لوظيفة حرجة حتى لا يؤدي عطل منفرد بالضرورة إلى فقد الوظيفة الآمنة.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Ignoring faults",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Removing backups",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Redundancy",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Disabling monitoring",
+        "meaning": ""
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": 197,
+    "number": 97,
+    "type": "mcq",
+    "english": "What is the best description of a sensor's role in closed-loop control?",
+    "arabic": "ما أفضل وصف لدور المستشعر في التحكم ذي الحلقة المغلقة؟",
+    "explanation": "الإجابة: B) Measure output and provide feedback. في الحلقة المغلقة يُقاس الخرج ويعاد للمتحكم، فيحسب الفرق عن القيمة المطلوبة ويعدل أمره. لذلك يمكن للـFeedback تحسين الدقة وتعويض الاضطرابات.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Generate mechanical force",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Measure output and provide feedback",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Store programs",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Switch power manually",
+        "meaning": ""
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": 198,
+    "number": 98,
+    "type": "mcq",
+    "english": "What does a controller generally do with sensor information?",
+    "arabic": "ماذا تفعل وحدة التحكم عمومًا بمعلومات المستشعر؟",
+    "explanation": "الإجابة: A) Processes it to determine control action. المستشعر يقيس متغيرًا فيزيائيًا أو فسيولوجيًا ويرسل البيانات إلى المتحكم، والمتحكم يعالجها وفق خوارزمية ليحدد الإجراء المناسب. هذا هو أساس كثير من الأنظمة الآلية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Processes it to determine control action",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Converts it into hydraulic fluid",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Acts as a visual indicator",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Provides mechanical support only",
+        "meaning": ""
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": 199,
+    "number": 99,
+    "type": "mcq",
+    "english": "Which actuator would be a reasonable choice where high force is required in a heavy surgical table?",
+    "arabic": "أي مشغل سيكون اختيارًا منطقيًا عندما تكون هناك حاجة إلى قوة كبيرة في طاولة جراحية ثقيلة؟",
+    "explanation": "الإجابة: D) Hydraulic. Hydraulic actuator مناسب للأحمال الثقيلة لأنه يستخدم سائلًا مضغوطًا ويمكنه توليد قوة كبيرة بكثافة قدرة عالية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Optical",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Pneumatic only",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Manual",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Hydraulic",
+        "meaning": ""
+      }
+    ],
+    "correct": "D"
+  },
+  {
+    "id": 200,
+    "number": 100,
+    "type": "mcq",
+    "english": "Which device is intended to provide a visual indication of motor operation?",
+    "arabic": "أي جهاز مخصص لتوفير بيان بصري لتشغيل المحرك؟",
+    "explanation": "الإجابة: C) Pilot light. Pilot Light عنصر Output بصري يوضح حالة مثل RUN أو FAULT أو وجود التغذية.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Pushbutton",
+        "meaning": ""
+      },
+      {
+        "letter": "B",
+        "text": "Limit switch",
+        "meaning": ""
+      },
+      {
+        "letter": "C",
+        "text": "Pilot light",
+        "meaning": ""
+      },
+      {
+        "letter": "D",
+        "text": "Sensor transmitter",
+        "meaning": ""
+      }
+    ],
+    "correct": "C"
+  }
+];
+
+function buildAnswerText(q) {
+  if (q.type === 'tf') return q.correct === 'True' ? 'True - صح' : 'False - خطأ';
+  const c = (q.choices || []).find(x => String(x.letter) === String(q.correct));
+  return c ? `${c.letter}) ${c.text}${c.meaning ? ' - ' + c.meaning : ''}` : String(q.correct ?? '');
+}
+QUESTIONS.forEach(q => { q.answerText = buildAnswerText(q); });
+
+const STORAGE_STATE = BANK_ID + ':state';
+const STORAGE_MASTERED = BANK_ID + ':mastered';
+const STORAGE_SAVED = BANK_ID + ':saved';
+const STORAGE_MISTAKES = BANK_ID + ':mistakes';
+const byId = new Map(QUESTIONS.map(q => [q.id, q]));
+const state = new Map();
+let mastered = new Set();
+let mistakeIds = new Set();
+let savedReview = new Set();
+let savedOrder = [];
+let orders = {
+  mcq: QUESTIONS.filter(q => q.type === 'mcq').map(q => q.id),
+  tf: QUESTIONS.filter(q => q.type === 'tf').map(q => q.id)
+};
+let mistakesOrder = [];
+let mistakesMode = 'test';
+let mistakeSessionOrder = [];
+const mistakeTestState = new Map();
+let currentQuestionId = null;
+
+const els = {
+  mcqList: document.getElementById('mcqList'),
+  tfList: document.getElementById('tfList'),
+  mistakesList: document.getElementById('mistakesList'),
+  savedList: document.getElementById('savedList'),
+  scoreBox: document.getElementById('scoreBox'),
+  wrongBox: document.getElementById('wrongBox'),
+  savedBox: document.getElementById('savedBox'),
+  progressBar: document.getElementById('progressBar'),
+  searchBox: document.getElementById('searchBox'),
+  mcqCount: document.getElementById('mcqCount'),
+  tfCount: document.getElementById('tfCount'),
+  mistakesCount: document.getElementById('mistakesCount'),
+  savedCount: document.getElementById('savedCount'),
+  totalCount: document.getElementById('totalCount'),
+  tfTotal: document.getElementById('tfTotal'),
+  mcqTotal: document.getElementById('mcqTotal'),
+  dashWrongCount: document.getElementById('dashWrongCount'),
+  dashLastWrong: document.getElementById('dashLastWrong'),
+  mapDrawer: document.getElementById('mapDrawer'),
+  mapGrid: document.getElementById('mapGrid'),
+  toastWrap: document.getElementById('toastWrap')
+};
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+}
+function qKind(q) { return q.type === 'mcq' ? 'اختيار' : 'صح/خطأ'; }
+
+function questionSearchText(q, extra = '') {
+  const choices = (q.choices || []).map(c => `${c.letter} ${c.text} ${c.meaning || ''}`).join(' ');
+  return `${q.number ?? q.id} ${q.english || ''} ${q.arabic || ''} ${choices} ${q.answerText || ''} ${q.explanation || ''} ${extra}`.toLowerCase();
+}
+
+function choiceLabel(q, value) {
+  if (!q) return String(value ?? '');
+  if (q.type === 'tf') return value === 'True' ? 'True - صح' : value === 'False' ? 'False - خطأ' : String(value ?? '');
+  const c = (q.choices || []).find(x => String(x.letter) === String(value));
+  if (!c) return String(value ?? '');
+  return `${c.letter}) ${c.text}${c.meaning ? ' - ' + c.meaning : ''}`;
+}
+function cardStatus(q) {
+  const st = state.get(q.id);
+  if (!st) return '<span class="status">لم تُجب بعد</span>';
+  return `<span class="status ${st.ok ? 'correct' : 'wrong'}">${st.ok ? '✅ إجابة صحيحة' : '❌ إجابة غير صحيحة'}</span>`;
+}
+function saveButton(q) {
+  const active = savedReview.has(q.id);
+  return `<button class="small-btn review-star ${active ? 'active' : ''}" data-save-review="${q.id}">${active ? '⭐ محفوظ للمراجعة' : '⭐ أضف إلى المراجعة'}</button>`;
+}
+function optionHtml(q, value, label, meaning = '') {
+  return `<button class="option" data-q="${q.id}" data-value="${esc(value)}">
+    <span class="option-letter">${esc(label)}</span>
+    <span class="option-main">${q.type === 'mcq' ? `<span class="option-en">${esc(meaning.text)}</span>` : esc(meaning.text)}</span>
+    <span class="choice-mark" aria-hidden="true"></span>
+    ${q.type === 'mcq' && meaning.meaning ? `<span class="meaning">المعنى: ${esc(meaning.meaning)}</span>` : ''}
+  </button>`;
+}
+function renderQuestion(q) {
+  let optionsHtml = '';
+  if (q.type === 'mcq') {
+    optionsHtml = (q.choices || []).map(c => optionHtml(q, c.letter, c.letter, c)).join('');
+  } else {
+    optionsHtml = optionHtml(q, 'True', 'T', {text:'True - صح'}) + optionHtml(q, 'False', 'F', {text:'False - خطأ'});
+  }
+  return `<article class="card" id="q-${q.id}" data-id="${q.id}" data-type="${q.type}" data-text="${esc(questionSearchText(q))}">
+    <div class="card-header"><span class="badge">سؤال ${q.number ?? q.id} · ${qKind(q)}</span>${cardStatus(q)}</div>
+    <div class="card-body">
+      <div class="q-block"><div class="label">English question</div><div class="en">${esc(q.english)}</div></div>
+      <div class="card-actions translation-actions"><button class="small-btn" data-toggle-translation="translation-main-${q.id}">إظهار ترجمة السؤال</button></div>
+      <div class="q-block hidden" id="translation-main-${q.id}"><div class="label">الترجمة / المعنى بالعربي</div><div class="ar">${esc(q.arabic)}</div></div>
+      <div class="options">${optionsHtml}</div>
+      <div class="card-actions">
+        ${saveButton(q)}
+        <button class="small-btn" data-reveal="${q.id}">إظهار الشرح</button>
+      </div>
+      <div class="reveal" id="reveal-${q.id}">
+        <div class="answer">ليه دي الإجابة الصح؟</div>
+        <div class="answer-box correct-answer">الإجابة الصحيحة: ${esc(q.answerText)}</div>
+        <div class="explanation">${esc(q.explanation)}</div>
+      </div>
+    </div>
+  </article>`;
+}
+function getWrongIds() {
+  return mistakesOrder.filter(id => mistakeIds.has(Number(id)) && byId.has(Number(id)));
+}
+function syncMistakesOrder() {
+  mistakesOrder = mistakesOrder.filter(id => mistakeIds.has(Number(id)) && byId.has(Number(id)));
+  [...mistakeIds].forEach(id => { id=Number(id); if (byId.has(id) && !mistakesOrder.includes(id)) mistakesOrder.push(id); });
+}
+function getSavedIds() {
+  savedOrder = savedOrder.filter(id => savedReview.has(id) && byId.has(id));
+  [...savedReview].forEach(id => { if (!savedOrder.includes(id) && byId.has(id)) savedOrder.push(id); });
+  return savedOrder;
+}
+function renderMistakeCard(q, st) {
+  if (!q || !st) return '';
+  const userAnswer = choiceLabel(q, st.value);
+  return `<article class="card" id="mistake-${q.id}" data-id="${q.id}" data-type="mistake" data-text="${esc(questionSearchText(q, userAnswer))}">
+    <div class="card-header"><span class="badge wrong-badge">سؤال ${q.number ?? q.id} · خطأ محفوظ</span><span class="status wrong">❌ يحتاج مراجعة</span></div>
+    <div class="card-body">
+      <div class="q-block"><div class="label">English question</div><div class="en">${esc(q.english)}</div></div>
+      <div class="card-actions translation-actions"><button class="small-btn" data-toggle-translation="translation-review-${q.id}">إظهار ترجمة السؤال</button></div>
+      <div class="q-block hidden" id="translation-review-${q.id}"><div class="label">الترجمة / المعنى بالعربي</div><div class="ar">${esc(q.arabic)}</div></div>
+      <div class="q-block"><div class="label">إجابتك</div><div class="answer-box user-wrong">❌ ${esc(userAnswer)}</div></div>
+      <div class="q-block"><div class="label">الإجابة الصحيحة</div><div class="answer-box correct-answer">✅ ${esc(q.answerText)}</div></div>
+      <div class="reveal show"><div class="answer">ليه دي الإجابة الصح؟</div><div class="explanation">${esc(q.explanation)}</div></div>
+      <div class="card-actions">
+        ${saveButton(q)}
+        <button class="small-btn success" data-mastered="${q.id}">أتقنته</button>
+        <button class="small-btn" data-jump-question="${q.id}">افتح السؤال الأصلي</button>
+      </div>
+    </div>
+  </article>`;
+}
+function renderSavedCard(q) {
+  if (!q) return '';
+  const st = state.get(q.id);
+  return `<article class="card" id="saved-${q.id}" data-id="${q.id}" data-type="saved" data-text="${esc(questionSearchText(q))}">
+    <div class="card-header"><span class="badge">⭐ سؤال ${q.number ?? q.id} · محفوظ للمراجعة</span>${cardStatus(q)}</div>
+    <div class="card-body">
+      <div class="q-block"><div class="label">English question</div><div class="en">${esc(q.english)}</div></div>
+      <div class="card-actions translation-actions"><button class="small-btn" data-toggle-translation="translation-saved-${q.id}">إظهار ترجمة السؤال</button></div>
+      <div class="q-block hidden" id="translation-saved-${q.id}"><div class="label">الترجمة / المعنى بالعربي</div><div class="ar">${esc(q.arabic)}</div></div>
+      ${st ? `<div class="q-block"><div class="label">إجابتك الحالية</div><div class="answer-box ${st.ok ? 'correct-answer' : 'user-wrong'}">${st.ok ? '✅' : '❌'} ${esc(choiceLabel(q, st.value))}</div></div>` : ''}
+      <div class="reveal show"><div class="answer">ليه دي الإجابة الصح؟</div><div class="answer-box correct-answer">الإجابة الصحيحة: ${esc(q.answerText)}</div><div class="explanation">${esc(q.explanation)}</div></div>
+      <div class="card-actions">
+        <button class="small-btn danger" data-save-remove="${q.id}">إزالة من المراجعة</button>
+        <button class="small-btn" data-jump-question="${q.id}">افتح السؤال الأصلي</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderMistakeTestQuestion(q) {
+  const st = mistakeTestState.get(q.id);
+  let optionsHtml = '';
+  const make = (value, label, obj) => {
+    let cls = 'option';
+    if (st) {
+      if (String(value) === String(q.correct)) cls += ' correct';
+      if (String(value) === String(st.value)) cls += ' selected';
+      if (String(value) === String(st.value) && !st.ok) cls += ' wrong';
+    }
+    return `<button class="${cls}" data-mistake-test-q="${q.id}" data-value="${esc(value)}">
+      <span class="option-letter">${esc(label)}</span>
+      <span class="option-main">${q.type === 'mcq' ? `<span class="option-en">${esc(obj.text)}</span>` : esc(obj.text)}</span>
+      <span class="choice-mark" aria-hidden="true"></span>
+      ${q.type === 'mcq' && obj.meaning ? `<span class="meaning">المعنى: ${esc(obj.meaning)}</span>` : ''}
+    </button>`;
+  };
+  if (q.type === 'mcq') optionsHtml = (q.choices || []).map(c => make(c.letter,c.letter,c)).join('');
+  else optionsHtml = make('True','T',{text:'True - صح'}) + make('False','F',{text:'False - خطأ'});
+  return `<article class="card" id="mistake-test-q-${q.id}" data-id="${q.id}" data-type="mistake-test" data-text="${esc(questionSearchText(q))}">
+    <div class="card-header"><span class="badge">اختبار الأخطاء · سؤال ${q.number ?? q.id}</span><span class="status ${st ? (st.ok ? 'correct':'wrong') : ''}">${st ? (st.ok ? '✅ إجابة صحيحة':'❌ إجابة غير صحيحة') : 'لم تُجب بعد'}</span></div>
+    <div class="card-body">
+      <div class="q-block"><div class="label">English question</div><div class="en">${esc(q.english)}</div></div>
+      <div class="card-actions translation-actions"><button class="small-btn" data-toggle-translation="translation-mistake-${q.id}">إظهار ترجمة السؤال</button></div>
+      <div class="q-block hidden" id="translation-mistake-${q.id}"><div class="label">الترجمة / المعنى بالعربي</div><div class="ar">${esc(q.arabic)}</div></div>
+      <div class="options">${optionsHtml}</div>
+      ${st ? `<div class="reveal show"><div class="answer">ليه دي الإجابة الصح؟</div><div class="answer-box correct-answer">${esc(q.answerText)}</div><div class="explanation">${esc(q.explanation)}</div></div>` : ''}
+    </div>
+  </article>`;
+}
+function answerMistakeTest(qid, value) {
+  const q = byId.get(Number(qid));
+  if (!q) return;
+  const ok = String(value) === String(q.correct);
+  mistakeTestState.set(Number(qid), {value, ok});
+  if (ok) {
+    mistakeIds.delete(Number(qid));
+    mistakesOrder = mistakesOrder.filter(id => Number(id) !== Number(qid));
+  } else {
+    mistakeIds.add(Number(qid));
+    if (!mistakesOrder.includes(Number(qid))) mistakesOrder.push(Number(qid));
+  }
+  saveState();
+  renderMistakes();
+  filterQuestions();
+  showToast(ok ? '✅ إجابة صحيحة — تم اعتبار السؤال متقنًا' : '❌ إجابة خاطئة — سيبقى السؤال ضمن اختبار الأخطاء', ok ? 'success' : 'error');
+}
+
+function renderMistakes() {
+  syncMistakesOrder();
+  if (!mistakeSessionOrder.length) mistakeSessionOrder = [...mistakesOrder];
+  const sessionIds = mistakeSessionOrder.filter(id => byId.has(id));
+  const remaining = getWrongIds();
+  const lastWrong = remaining.length ? remaining[remaining.length - 1] : null;
+  if (els.dashWrongCount) els.dashWrongCount.textContent = remaining.length;
+  if (els.dashLastWrong) els.dashLastWrong.textContent = lastWrong ? `سؤال ${byId.get(lastWrong)?.number ?? lastWrong}` : 'لا يوجد';
+  els.mistakesList.innerHTML = sessionIds.map(id => renderMistakeTestQuestion(byId.get(id))).join('') || '<div class="empty">لا توجد أسئلة أخطأت فيها حاليًا.</div>';
+  els.mistakesCount.textContent = `${remaining.length} سؤال متبقي`;
+  updateScore();
+}
+function renderSaved() {
+  const ids = getSavedIds();
+  els.savedList.innerHTML = ids.map(id => renderSavedCard(byId.get(id))).join('') || '<div class="empty">لا توجد أسئلة محفوظة للمراجعة حاليًا.</div>';
+  els.savedCount.textContent = `${ids.length} سؤال`;
+  if (els.savedBox) els.savedBox.textContent = ids.length;
+}
+function renderAll() {
+  const mcq = orders.mcq.map(id => byId.get(id)).filter(Boolean);
+  const tf = orders.tf.map(id => byId.get(id)).filter(Boolean);
+  els.mcqList.innerHTML = mcq.length
+    ? mcq.map(renderQuestion).join('')
+    : '<div class="empty">لا توجد أسئلة اختيار من متعدد حاليًا. أضف أسئلة جديدة داخل متغير QUESTIONS.</div>';
+  els.tfList.innerHTML = tf.length
+    ? tf.map(renderQuestion).join('')
+    : '<div class="empty">لا توجد أسئلة صح/خطأ حاليًا. أضف أسئلة جديدة داخل متغير QUESTIONS.</div>';
+  els.mcqCount.textContent = `${mcq.length} سؤال`;
+  els.tfCount.textContent = `${tf.length} سؤال`;
+  els.totalCount.textContent = QUESTIONS.length;
+  els.tfTotal.textContent = QUESTIONS.filter(q => q.type === 'tf').length;
+  els.mcqTotal.textContent = QUESTIONS.filter(q => q.type === 'mcq').length;
+  renderSaved();
+  renderMistakes();
+  renderQuestionMap();
+  applyStoredStateToDom();
+  filterQuestions();
+}
+function applyStoredStateToDom(shouldUpdateScore = true) {
+  document.querySelectorAll('.option').forEach(btn => {
+    const qid = Number(btn.dataset.q);
+    const q = byId.get(qid);
+    const st = state.get(qid);
+    btn.disabled = false;
+    btn.classList.remove('correct','wrong','selected');
+    if (st && q) {
+      if (btn.dataset.value === q.correct) btn.classList.add('correct');
+      if (btn.dataset.value === String(st.value)) btn.classList.add('selected');
+      if (btn.dataset.value === String(st.value) && !st.ok) btn.classList.add('wrong');
+    }
+  });
+  document.querySelectorAll('.reveal').forEach(div => {
+    const id = div.id || '';
+    if (!id.startsWith('reveal-')) return;
+    const qid = Number(id.replace('reveal-',''));
+    div.classList.toggle('show', !!state.get(qid));
+  });
+  document.querySelectorAll('.card[data-type="mcq"], .card[data-type="tf"], .card[data-type="saved"]').forEach(card => {
+    const qid = Number(card.dataset.id);
+    const q = byId.get(qid);
+    const headerStatus = card.querySelector('.status');
+    if (q && headerStatus) headerStatus.outerHTML = cardStatus(q);
+  });
+  document.querySelectorAll('[data-save-review]').forEach(btn => {
+    const qid = Number(btn.dataset.saveReview);
+    const active = savedReview.has(qid);
+    btn.classList.toggle('active', active);
+    btn.textContent = active ? '⭐ محفوظ للمراجعة' : '⭐ أضف إلى المراجعة';
+  });
+  updateQuestionMap();
+  if (shouldUpdateScore) updateScore();
+}
+function saveState() {
+  localStorage.setItem(STORAGE_STATE, JSON.stringify([...state.entries()]));
+  localStorage.setItem(STORAGE_MASTERED, JSON.stringify([...mastered]));
+  localStorage.setItem(STORAGE_SAVED, JSON.stringify({ids:[...savedReview], order:savedOrder}));
+  localStorage.setItem(STORAGE_MISTAKES, JSON.stringify({ids:[...mistakeIds], order:mistakesOrder}));
+}
+function showToast(message, type = 'info') {
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.textContent = message;
+  els.toastWrap.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateY(8px)';
+    setTimeout(() => toast.remove(), 220);
+  }, 2600);
+}
+function answer(qid, value) {
+  const q = byId.get(qid);
+  if (!q) return;
+  const old = state.get(qid);
+  const ok = String(value) === String(q.correct);
+  state.set(qid, {value, ok});
+  if (!ok) { mistakeIds.add(Number(qid)); if (!mistakesOrder.includes(Number(qid))) mistakesOrder.push(Number(qid)); }
+  mastered.delete(qid);
+  saveState();
+  applyStoredStateToDom();
+  renderMistakes();
+  renderSaved();
+  filterQuestions();
+  showToast(ok ? '✅ إجابة صحيحة' : '❌ إجابة خاطئة، أضيفت إلى أسئلة أخطأت فيها', ok ? 'success' : 'error');
+}
+function markMastered(qid) {
+  mastered.add(Number(qid));
+  saveState();
+  renderMistakes();
+  updateQuestionMap();
+  filterQuestions();
+  showToast('✅ تم إزالة السؤال من قائمة الأخطاء', 'success');
+}
+function toggleSaveReview(qid) {
+  qid = Number(qid);
+  if (!byId.has(qid)) return;
+  if (savedReview.has(qid)) {
+    savedReview.delete(qid);
+    savedOrder = savedOrder.filter(id => id !== qid);
+    showToast('تم إزالة السؤال من المراجعة', 'warning');
+  } else {
+    savedReview.add(qid);
+    if (!savedOrder.includes(qid)) savedOrder.push(qid);
+    showToast('⭐ تم حفظ السؤال للمراجعة', 'warning');
+  }
+  saveState();
+  renderSaved();
+  applyStoredStateToDom();
+  updateQuestionMap();
+  filterQuestions();
+}
+function removeSaved(qid) {
+  qid = Number(qid);
+  savedReview.delete(qid);
+  savedOrder = savedOrder.filter(id => id !== qid);
+  saveState();
+  renderSaved();
+  applyStoredStateToDom();
+  updateQuestionMap();
+  filterQuestions();
+  showToast('تم إزالة السؤال من تبويب المراجعة', 'warning');
+}
+function updateScore() {
+  const answered = state.size;
+  const correct = [...state.values()].filter(x => x.ok).length;
+  const wrong = mistakeIds.size;
+  els.scoreBox.textContent = `${correct} / ${answered}`;
+  els.wrongBox.textContent = wrong;
+  if (els.savedBox) els.savedBox.textContent = getSavedIds().length;
+  const pct = QUESTIONS.length ? (answered / QUESTIONS.length) * 100 : 0;
+  els.progressBar.style.width = pct.toFixed(1) + '%';
+}
+function filterQuestions() {
+  const needle = els.searchBox.value.trim().toLowerCase();
+  ['mcqList','tfList','mistakesList','savedList'].forEach(listId => {
+    const list = els[listId];
+    if (!list) return;
+    let visible = 0;
+    list.querySelectorAll('.card').forEach(card => {
+      const show = !needle || card.dataset.text.includes(needle);
+      card.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+    let empty = list.querySelector('.empty.search-empty');
+    const hasCards = list.querySelectorAll('.card').length > 0;
+    if (hasCards && !visible) {
+      if (!empty) {
+        empty = document.createElement('div');
+        empty.className = 'empty search-empty';
+        empty.textContent = 'لا توجد أسئلة مطابقة للبحث.';
+        list.appendChild(empty);
+      }
+    } else if (empty) empty.remove();
+  });
+}
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+function shuffleActiveTab() {
+  const active = document.querySelector('.tab-btn.active')?.dataset.tab || 'mcq';
+  if (active === 'mcq' || active === 'tf') {
+    orders[active] = shuffleArray(orders[active]);
+    renderAll();
+  } else if (active === 'mistakes') {
+    mistakesOrder = shuffleArray(mistakesOrder);
+    renderMistakes();
+    filterQuestions();
+  } else if (active === 'saved') {
+    savedOrder = shuffleArray(getSavedIds());
+    renderSaved();
+    filterQuestions();
+  }
+  showToast('🔀 تم خلط ترتيب الأسئلة', 'info');
+}
+function switchTab(tabName, scrollTop = true) {
+  const tab = document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
+  if (!tab) return;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  tab.classList.add('active');
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(tabName)?.classList.add('active');
+  filterQuestions();
+  if (scrollTop) window.scrollTo({top: 0, behavior: 'smooth'});
+  setTimeout(updateCurrentFromViewport, 80);
+}
+function jumpToQuestion(qid) {
+  const q = byId.get(Number(qid));
+  if (!q) return;
+  switchTab(q.type, false);
+  const target = document.getElementById(`q-${q.id}`);
+  if (target) {
+    currentQuestionId = q.id;
+    target.scrollIntoView({behavior: 'smooth', block: 'center'});
+    target.classList.add('pulse');
+    setTimeout(() => target.classList.remove('pulse'), 900);
+    updateQuestionMap();
+  }
+  closeMap();
+}
+function renderQuestionMap() {
+  if (!els.mapGrid) return;
+  els.mapGrid.innerHTML = QUESTIONS.map(q => `<button class="map-q" data-map-q="${q.id}" title="${q.type === 'tf' ? 'صح/خطأ' : 'اختيار'} - سؤال ${q.number ?? q.id}">${q.type === 'tf' ? 'T' : 'M'}${q.number ?? q.id}</button>`).join('');
+  updateQuestionMap();
+}
+function updateQuestionMap() {
+  if (!els.mapGrid) return;
+  els.mapGrid.querySelectorAll('.map-q').forEach(btn => {
+    const qid = Number(btn.dataset.mapQ);
+    const st = state.get(qid);
+    btn.classList.remove('correct','wrong','current','saved');
+    if (st?.ok) btn.classList.add('correct');
+    else if (st && !st.ok && !mastered.has(qid)) btn.classList.add('wrong');
+    if (currentQuestionId === qid) btn.classList.add('current');
+    if (savedReview.has(qid)) btn.classList.add('saved');
+  });
+}
+function openMap() {
+  els.mapDrawer.classList.add('open');
+  els.mapDrawer.setAttribute('aria-hidden','false');
+  updateQuestionMap();
+}
+function closeMap() {
+  els.mapDrawer.classList.remove('open');
+  els.mapDrawer.setAttribute('aria-hidden','true');
+}
+function updateCurrentFromViewport() {
+  const activeSection = document.querySelector('.section.active');
+  if (!activeSection) return;
+  const cards = [...activeSection.querySelectorAll('.card[data-id]:not(.hidden)')];
+  if (!cards.length) return;
+  let best = cards[0], bestDistance = Infinity;
+  cards.forEach(card => {
+    const rect = card.getBoundingClientRect();
+    const distance = Math.abs(rect.top - 120);
+    if (rect.bottom > 80 && rect.top < window.innerHeight && distance < bestDistance) {
+      best = card;
+      bestDistance = distance;
+    }
+  });
+  const id = Number(best.dataset.id);
+  if (byId.has(id) && id !== currentQuestionId) {
+    currentQuestionId = id;
+    updateQuestionMap();
+  }
+}
+let scrollTimer = null;
+window.addEventListener('scroll', () => {
+  clearTimeout(scrollTimer);
+  scrollTimer = setTimeout(updateCurrentFromViewport, 70);
+}, {passive: true});
+
+document.addEventListener('click', e => {
+  const testOpt = e.target.closest('[data-mistake-test-q]');
+  if (testOpt) { answerMistakeTest(Number(testOpt.dataset.mistakeTestQ), testOpt.dataset.value); return; }
+  const opt = e.target.closest('.option');
+  if (opt && opt.dataset.q) answer(Number(opt.dataset.q), opt.dataset.value);
+
+  const translationBtn = e.target.closest('[data-toggle-translation]');
+  if (translationBtn) {
+    const target = document.getElementById(translationBtn.dataset.toggleTranslation);
+    if (target) { const willShow = target.classList.contains('hidden'); target.classList.toggle('hidden'); translationBtn.textContent = willShow ? 'إخفاء ترجمة السؤال' : 'إظهار ترجمة السؤال'; }
+  }
+
+  const reveal = e.target.closest('[data-reveal]');
+  if (reveal) document.getElementById('reveal-' + reveal.dataset.reveal)?.classList.toggle('show');
+
+  const masteredBtn = e.target.closest('[data-mastered]');
+  if (masteredBtn) markMastered(Number(masteredBtn.dataset.mastered));
+
+  const saveBtn = e.target.closest('[data-save-review]');
+  if (saveBtn) toggleSaveReview(Number(saveBtn.dataset.saveReview));
+
+  const removeSavedBtn = e.target.closest('[data-save-remove]');
+  if (removeSavedBtn) removeSaved(Number(removeSavedBtn.dataset.saveRemove));
+
+  const jumpBtn = e.target.closest('[data-jump-question]');
+  if (jumpBtn) jumpToQuestion(Number(jumpBtn.dataset.jumpQuestion));
+
+  const mapBtn = e.target.closest('[data-map-q]');
+  if (mapBtn) jumpToQuestion(Number(mapBtn.dataset.mapQ));
+
+  const tab = e.target.closest('.tab-btn');
+  if (tab) {
+    if (tab.dataset.tab === 'mistakes') { mistakeTestState.clear(); syncMistakesOrder(); mistakeSessionOrder = [...mistakesOrder]; }
+    switchTab(tab.dataset.tab);
+  }
+});
+
+els.searchBox.addEventListener('input', filterQuestions);
+document.getElementById('shuffleBtn').addEventListener('click', shuffleActiveTab);
+document.getElementById('mapBtn').addEventListener('click', openMap);
+document.getElementById('closeMapBtn').addEventListener('click', closeMap);
+els.mapDrawer.addEventListener('click', e => { if (e.target === els.mapDrawer) closeMap(); });
+
+function startMistakeSession() {
+  mistakeTestState.clear();
+  syncMistakesOrder();
+  mistakeSessionOrder = [...mistakesOrder];
+  mistakesMode = 'test';
+  switchTab('mistakes');
+  renderMistakes();
+}
+document.getElementById('reviewMistakesBtn').addEventListener('click', () => { startMistakeSession(); showToast('بدأ اختبار الأخطاء من البداية', 'info'); });
+document.getElementById('testMistakesBtn').addEventListener('click', () => { startMistakeSession(); showToast('اختبر نفسك في الأسئلة التي أخطأت فيها فقط', 'info'); });
+document.getElementById('clearMasteredBtn').addEventListener('click', () => {
+  if (!mistakeIds.size) { showToast('لا توجد أخطاء لمسحها حاليًا', 'info'); return; }
+  if (confirm('هل تريد مسح قائمة الأسئلة التي أخطأت فيها؟')) clearMistakesOnly();
+});
+
+function resetOrdersToDefault() {
+  orders = {
+    mcq: QUESTIONS.filter(q => q.type === 'mcq').map(q => q.id),
+    tf: QUESTIONS.filter(q => q.type === 'tf').map(q => q.id)
+  };
+}
+function openResetDialog() {
+  const overlay = document.getElementById('resetOverlay');
+  if (!overlay) return;
+  overlay.classList.add('show');
+  overlay.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('dialog-open');
+}
+function closeResetDialog() {
+  const overlay = document.getElementById('resetOverlay');
+  if (!overlay) return;
+  overlay.classList.remove('show');
+  overlay.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('dialog-open');
+}
+function resetAllData() {
+  state.clear(); mastered.clear(); mistakeIds.clear(); savedReview.clear();
+  savedOrder = []; mistakesOrder = []; mistakeSessionOrder = []; mistakeTestState.clear();
+  resetOrdersToDefault();
+  localStorage.removeItem(STORAGE_STATE); localStorage.removeItem(STORAGE_MASTERED); localStorage.removeItem(STORAGE_SAVED); localStorage.removeItem(STORAGE_MISTAKES);
+  if (els.searchBox) els.searchBox.value = '';
+  renderAll(); switchTab('mcq', false);
+  showToast('تم مسح كل البيانات والبدء من جديد', 'warning');
+}
+function resetExamOnly() {
+  state.clear(); mastered.clear(); mistakeTestState.clear(); mistakeSessionOrder = [];
+  resetOrdersToDefault();
+  if (els.searchBox) els.searchBox.value = '';
+  saveState();
+  renderAll(); switchTab('mcq', false);
+  showToast('تمت إعادة الـ200 سؤال مع الحفاظ على قائمة الأخطاء والأسئلة المحفوظة', 'info');
+}
+function clearMistakesOnly() {
+  if (!mistakeIds.size) { showToast('لا توجد أسئلة أخطاء لمسحها حاليًا', 'info'); return; }
+  mistakeIds.clear(); mistakesOrder = []; mistakeSessionOrder = []; mistakeTestState.clear();
+  saveState(); renderMistakes(); updateScore(); filterQuestions();
+  showToast('تم مسح قائمة الأخطاء فقط، وباقي بياناتك لم تتغير', 'warning');
+}
+function handleResetAction(action) {
+  closeResetDialog();
+  if (action === 'all') resetAllData();
+  if (action === 'exam-only') resetExamOnly();
+  if (action === 'mistakes-only') clearMistakesOnly();
+}
+document.getElementById('resetBtn').addEventListener('click', openResetDialog);
+document.getElementById('closeResetDialog')?.addEventListener('click', closeResetDialog);
+document.getElementById('resetOverlay')?.addEventListener('click', e => {
+  if (e.target.id === 'resetOverlay') closeResetDialog();
+});
+document.querySelectorAll('[data-reset-action]').forEach(btn => {
+  btn.addEventListener('click', () => handleResetAction(btn.dataset.resetAction));
+});
+document.getElementById('showAllBtn').addEventListener('click', () => {
+  document.querySelectorAll('.reveal').forEach(div => div.classList.add('show'));
+  showToast('تم إظهار كل الشروح', 'info');
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeMap(); closeResetDialog(); }
+});
+
+try {
+  const validIds = new Set(QUESTIONS.map(q => Number(q.id)));
+  const saved = JSON.parse(localStorage.getItem(STORAGE_STATE) || '[]');
+  saved.forEach(([id, val]) => { id = Number(id); if (validIds.has(id)) state.set(id, val); });
+  mastered = new Set(JSON.parse(localStorage.getItem(STORAGE_MASTERED) || '[]').map(Number).filter(id => validIds.has(id)));
+  const savedRaw = JSON.parse(localStorage.getItem(STORAGE_SAVED) || '{"ids":[],"order":[]}');
+  savedReview = new Set((savedRaw.ids || []).map(Number).filter(id => validIds.has(id)));
+  savedOrder = (savedRaw.order || []).map(Number).filter(id => validIds.has(id) && savedReview.has(id));
+  [...savedReview].forEach(id => { if (!savedOrder.includes(id)) savedOrder.push(id); });
+  const mistakesRaw = JSON.parse(localStorage.getItem(STORAGE_MISTAKES) || '{"ids":[],"order":[]}');
+  mistakeIds = new Set((mistakesRaw.ids || []).map(Number).filter(id => validIds.has(id)));
+  mistakesOrder = (mistakesRaw.order || []).map(Number).filter(id => validIds.has(id) && mistakeIds.has(id));
+  if (!localStorage.getItem(STORAGE_MISTAKES)) [...state.entries()].forEach(([id,st]) => { if (st && !st.ok) mistakeIds.add(Number(id)); });
+  [...mistakeIds].forEach(id => { if (!mistakesOrder.includes(id)) mistakesOrder.push(id); });
+} catch (e) {}
+
+
+
+// Mobile smart toolbar: hidden while scrolling down, visible when scrolling up.
+(function setupMobileScrollUi(){
+  const toolbar = document.querySelector('.toolbar');
+  const backTopBtn = document.getElementById('backTopBtn');
+  let lastY = window.scrollY || 0;
+  let ticking = false;
+
+  function update() {
+    const y = window.scrollY || 0;
+    const goingDown = y > lastY + 8;
+    const goingUp = y < lastY - 8;
+
+    if (toolbar) {
+      if (y < 80 || goingUp) toolbar.classList.remove('toolbar-hidden');
+      else if (goingDown && y > 180) toolbar.classList.add('toolbar-hidden');
+    }
+    if (backTopBtn) backTopBtn.classList.toggle('show', y > 360);
+
+    lastY = y;
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(update);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  if (backTopBtn) {
+    backTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (toolbar) toolbar.classList.remove('toolbar-hidden');
+    });
+  }
+})();
+
+
+function validateQuestionBank() {
+  const errors = [];
+  const seen = new Set();
+  QUESTIONS.forEach((q, index) => {
+    if (seen.has(q.id)) errors.push(`Duplicate id: ${q.id}`);
+    seen.add(q.id);
+    if (!['tf','mcq'].includes(q.type)) errors.push(`Invalid type at index ${index}`);
+    if (!q.english || !q.correct) errors.push(`Missing required data for id ${q.id}`);
+    if (q.type === 'tf' && !['True','False'].includes(String(q.correct))) errors.push(`Invalid TF answer for id ${q.id}`);
+    if (q.type === 'mcq') {
+      const letters = (q.choices || []).map(c => String(c.letter));
+      if (letters.length !== 4 || new Set(letters).size !== letters.length) errors.push(`Invalid choices for id ${q.id}`);
+      if (!letters.includes(String(q.correct))) errors.push(`Correct answer missing from choices for id ${q.id}`);
+    }
+  });
+  if (errors.length) console.error('Question bank validation errors:', errors);
+  return errors;
+}
+validateQuestionBank();
+
+renderAll();
+setTimeout(updateCurrentFromViewport, 120);
+</script>
+</body>
+</html>
